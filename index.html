@@ -667,7 +667,7 @@ const gate = (() => {
   }
 
   function size() {
-    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return false; if (w === W && Math.abs(h - H) < 90) return false;
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return false; if (w === W && h === H) return false;
     W = w; H = h; run = sec.offsetHeight - H; placeSign();
     if (H3 && loaded) { H3.resize(W, H, $('#hello').getBoundingClientRect().bottom - stage.getBoundingClientRect().top + 24); for (let i = 0; i < 150; i++) H3.step(1 / 60); still = 0; }
     return true;
@@ -888,10 +888,13 @@ const threads = (() => {
 /* ======================================================================
    One loop for everything
    ====================================================================== */
-let lastW = 0, lastH = 0, wait = 0;
-function sizeAll() { lastW = innerWidth; lastH = innerHeight; threads.size(); gate.size(); siem.size(); loom.size(); threads.size(); if (!loom.done) { loom.done = 1; loom.redraw(); } }
-addEventListener('resize', () => { if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 90) return; clearTimeout(wait); wait = setTimeout(sizeAll, 120); });
-document.fonts.ready.then(sizeAll); addEventListener('load', sizeAll); new ResizeObserver(() => { clearTimeout(wait); wait = setTimeout(() => threads.size(), 120); }).observe(document.body);
+// Fit everything to the window. The stage is measured in svh, so a phone's address bar sliding away doesn't count as a resize.
+let fitted = '', waitAll = 0, waitThread = 0;
+const stageSize = () => $('#stage').clientWidth + 'x' + $('#stage').clientHeight;
+function sizeAll() { fitted = stageSize(); threads.size(); gate.size(); siem.size(); loom.size(); threads.size(); if (!loom.done) { loom.done = 1; loom.redraw(); } }
+addEventListener('resize', () => { if (stageSize() === fitted) return; clearTimeout(waitAll); waitAll = setTimeout(sizeAll, 120); });
+document.fonts.ready.then(sizeAll); addEventListener('load', sizeAll);
+new ResizeObserver(() => { clearTimeout(waitThread); waitThread = setTimeout(() => threads.size(), 120); }).observe(document.body);
 sizeAll();
 let then = performance.now();
 requestAnimationFrame(function frame(now) { const dt = Math.min(.05, Math.max(.001, (now - then) / 1000)), y = scrollY; then = now; gate.tick(y, dt); tower.tick(y, dt); siem.tick(y); loom.tick(now); threads.tick(y); requestAnimationFrame(frame); });
