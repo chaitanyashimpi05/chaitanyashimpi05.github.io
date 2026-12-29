@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://chaitanyashimpi05.github.io/">
 <meta property="og:title" content="Chaitanya Shimpi">
 <meta property="og:description" content="I build backends, and the tools that watch them. Final-year computer science (cyber security) student in Pune.">
-<meta property="og:image" content="https://chaitanyashimpi05.github.io/img/preview.jpg">
+<meta property="og:image" content="https://chaitanyashimpi05.github.io/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Chaitanya leaning on his name, built as tall white letters in sunlight">
@@ -80,9 +80,9 @@ a.sr:focus{width:auto;height:auto;clip-path:none;position:fixed;z-index:9;left:1
 /* no WebGL: the same idea, flat */
 .flat #gl,.flat #pull{display:none}
 .flat .stage{background:var(--wall)}
-.flat .stage::after{content:"";position:absolute;inset:18% 0 0;background:url(img/chaitanya-leaning.webp) 78% 100%/auto 100% no-repeat}
+.flat .stage::after{content:"";position:absolute;inset:18% 0 0;background:url(chaitanya-leaning.webp) 78% 100%/auto 100% no-repeat}
 .flat h1.sr{position:static;width:auto;height:auto;clip-path:none;white-space:normal;font:800 clamp(72px,19vw,300px)/.82 Anek,sans-serif;font-stretch:75%;color:var(--plaster);margin:24px clamp(16px,2vw,28px)}
-.flat .stage.in{background:url(img/gate.webp) 50% 52%/cover}.flat .stage.in::after,.flat .stage.in h1{display:none}
+.flat .stage.in{background:url(gate.webp) 50% 52%/cover}.flat .stage.in::after,.flat .stage.in h1{display:none}
 </style>
 <section id="top" class="gate">
   <div class="stage" id="stage">
@@ -117,7 +117,7 @@ a.sr:focus{width:auto;height:auto;clip-path:none;position:fixed;z-index:9;left:1
 @media (max-aspect-ratio:1/1){.awake{aspect-ratio:3/4;--lx:27.3%;--ly:19.4%}.awake .big{left:41%;top:6.5%;width:55%;font-size:clamp(23px,6.9vw,70px)}.beam{height:34%}}
 </style>
 <section id="awake" class="awake">
-  <picture><source media="(min-aspect-ratio:1/1)" srcset="img/watchtower-wide.webp"><img src="img/watchtower-tall.webp" alt="Chaitanya by an old fort wall, under a tall watchtower with a radar on top" loading="lazy" decoding="async"></picture>
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="watchtower-wide.webp"><img src="watchtower-tall.webp" alt="Chaitanya by an old fort wall, under a tall watchtower with a radar on top" loading="lazy" decoding="async"></picture>
   <div class="beam" id="beam"></div><div class="lamp" id="lamp"></div>
   <p class="big">In security, awareness is most of the job. <span>So I built something that stays awake.</span></p>
   <svg class="th" data-thread="awake" aria-hidden="true"></svg>
@@ -210,7 +210,7 @@ html:not(.js) .beats li{position:static;opacity:1;margin-bottom:14px}
     </ol>
   </div>
   <div class="proof">
-    <figure><img src="img/siem-incident.webp" width="1530" height="968" loading="lazy" decoding="async" alt="The SIEM's incident screen: a critical multi-stage attack with 11 alerts between 03:07:00 and 03:08:12, the tactics it used and a timeline"><figcaption>The same break-in on the app's incident screen.</figcaption></figure>
+    <figure><img src="siem-incident.webp" width="1530" height="968" loading="lazy" decoding="async" alt="The SIEM's incident screen: a critical multi-stage attack with 11 alerts between 03:07:00 and 03:08:12, the tactics it used and a timeline"><figcaption>The same break-in on the app's incident screen.</figcaption></figure>
     <ul class="facts">
       <li>New alerts reach the dashboard live, over WebSockets.</li>
       <li>Sign-in uses JWT, with separate analyst and admin roles.</li>
@@ -272,7 +272,7 @@ html:not(.js) .beats li{position:static;opacity:1;margin-bottom:14px}
     <p class="note">This is a small simulation in your browser. The project's real test does it with 20 threads against a PostgreSQL database.</p>
   </div>
   <div class="more">
-    <figure class="shots"><img src="img/paisaflow-admin.webp" width="1280" height="900" loading="lazy" decoding="async" alt="PaisaFlow's admin page. It says the books balance: every wallet matches its ledger, and all ledger lines add up to zero"><img class="ph" src="img/paisaflow-phone.webp" width="563" height="1218" loading="lazy" decoding="async" alt="PaisaFlow's home screen on a phone, with the balance and a chart of money in and out"></figure>
+    <figure class="shots"><img src="paisaflow-admin.webp" width="1280" height="900" loading="lazy" decoding="async" alt="PaisaFlow's admin page. It says the books balance: every wallet matches its ledger, and all ledger lines add up to zero"><img class="ph" src="paisaflow-phone.webp" width="563" height="1218" loading="lazy" decoding="async" alt="PaisaFlow's home screen on a phone, with the balance and a chart of money in and out"></figure>
     <div>
       <h3>What keeps the money honest</h3>
       <ul class="facts">
@@ -315,7 +315,7 @@ html:not(.js) .beats li{position:static;opacity:1;margin-bottom:14px}
       <li><h3>Tools I've worked with</h3>
         <dl><dt>Languages</dt><dd>Python, SQL, JavaScript, TypeScript, C, C++</dd><dt>Backend</dt><dd>FastAPI, Flask, SQLAlchemy, WebSockets</dd><dt>Databases</dt><dd>PostgreSQL, SQLite, MySQL</dd><dt>Security</dt><dd>JWT, role-based access, Argon2, bcrypt, CSRF protection, rate limiting</dd><dt>Testing</dt><dd>Pytest, Postman, Docker, GitHub Actions, Git, Linux</dd><dt>Frontend</dt><dd>React, HTML, CSS</dd></dl></li>
     </ol>
-    <div class="face"><img src="img/chaitanya-portrait.webp" width="400" height="560" loading="lazy" decoding="async" alt="Chaitanya in glasses and a white embroidered shirt, looking at the camera"></div>
+    <div class="face"><img src="chaitanya-portrait.webp" width="400" height="560" loading="lazy" decoding="async" alt="Chaitanya in glasses and a white embroidered shirt, looking at the camera"></div>
   </div>
   <svg class="th" data-thread="sofar" aria-hidden="true"></svg>
 </section>
@@ -346,12 +346,12 @@ html:not(.js) .beats li{position:static;opacity:1;margin-bottom:14px}
       <div class="reach"><button class="btn" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/chaitanya-shimpi-834986322">LinkedIn</a><a class="btn line" href="https://github.com/chaitanyashimpi05">GitHub</a></div>
       <footer>© 2026 Chaitanya Shimpi, Pune</footer>
     </div>
-    <div class="shoot"><img src="img/chaitanya-camera.webp" width="580" height="830" loading="lazy" decoding="async" alt="Chaitanya in a yellow kurta, pointing a camera at you"><div class="flash" id="flash"></div></div>
+    <div class="shoot"><img src="chaitanya-camera.webp" width="580" height="830" loading="lazy" decoding="async" alt="Chaitanya in a yellow kurta, pointing a camera at you"><div class="flash" id="flash"></div></div>
   </div>
   <svg class="th" data-thread="contact" aria-hidden="true"></svg>
 </section>
 </main>
-<script src="js/three.min.js"></script>
+<script src="three.min.js"></script>
 <script>
 {
 /* The opening scene: the name as a sunlit colonnade.
@@ -674,7 +674,7 @@ const gate = (() => {
   }
   const visSrc = (W, H, G) => (H * (G.L + G.u * 2.4) / (H / 2 / Math.tan(13 * Math.PI / 180))) / G.px;
   try {
-    H3 = makeHero($('#gl'), { base: 'img/', focus: (W, H, G) => 1020 - .13 * visSrc(W, H, G) });
+    H3 = makeHero($('#gl'), { base: '', focus: (W, H, G) => 1020 - .13 * visSrc(W, H, G) });
     H3.ready.then(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))])).then(() => { W = 0; loaded = true; size(); on = true; born = performance.now(); H3.sun(calm ? 1 : 0); sun = calm ? 1 : 0; $('#gl').classList.add('on'); pull.style.opacity = 1; }).catch(flat);
     $('#gl').addEventListener('webglcontextlost', e => { e.preventDefault(); flat(); });
   } catch (e) { flat(); }
