@@ -399,16 +399,21 @@ function makeHero(canvas, opt) {
 
   /* ---------- letters: every one is a column, a beam or an arch ---------- */
   function glyph(ch, x, w, b, t, s, bar) {
-    const p = new T.Shape(), R = w / 2, r = R - s, cx = x + R, top = t - R, bot = b + R, PI = Math.PI;
+    const p = new T.Shape(), R = w / 2, r = R - s, cx = x + R, top = t - R, PI = Math.PI;
     const line = a => a.forEach(([X, Y], i) => i ? p.lineTo(X, Y) : p.moveTo(X, Y));
     if (ch === 'I') line([[x, b], [x + s, b], [x + s, t], [x, t]]);
     if (ch === 'H') { const m = b + (t - b) * .5, k = s * .46; line([[x, b], [x + s, b], [x + s, m - k], [x + w - s, m - k], [x + w - s, b], [x + w, b], [x + w, t], [x + w - s, t], [x + w - s, m + k], [x + s, m + k], [x + s, t], [x, t]]); }
     if (ch === 'T') line([[cx - s / 2, b], [cx + s / 2, b], [cx + s / 2, t - s], [x + w, t - s], [x + w, t], [x, t], [x, t - s], [cx - s / 2, t - s]]);
     if (ch === 'C') {
-      const a = Math.min(w * .5, (t - b - w) * .3);
-      p.moveTo(x + w, top - a); p.lineTo(x + w, top); p.absarc(cx, top, R, 0, PI, false); p.lineTo(x, bot); p.absarc(cx, bot, R, PI, 2 * PI, false);
-      p.lineTo(x + w, bot + a); p.lineTo(x + w - s, bot + a); p.lineTo(x + w - s, bot); p.absarc(cx, bot, r, 0, -PI, true);
-      p.lineTo(x + s, top); p.absarc(cx, top, r, PI, 0, true); p.lineTo(x + w - s, top - a);
+      // round ends that never meet: when the letter gets short and wide they flatten, so the C always keeps its opening
+      const hh = t - b, q = R - hh * .39 < .5 ? R : hh * .39, f = R - q, up = t - q, dn = b + q;
+      const a = Math.min(w * .5, (hh - 2 * q - Math.max((hh - 2 * q) * .4, hh * .2)) / 2);
+      const end = (y, rad, from, to, cw) => {
+        if (!f) return p.absarc(cx, y, rad, from, to, cw);
+        const e = Math.cos(from) > 0 ? f : -f, mid = (from + to) / 2; p.absarc(cx + e, y, rad, from, mid, cw); p.absarc(cx - e, y, rad, mid, to, cw);
+      };
+      p.moveTo(x + w, up - a); p.lineTo(x + w, up); end(up, q, 0, PI, false); end(dn, q, PI, 2 * PI, false);
+      p.lineTo(x + w, dn + a); p.lineTo(x + w - s, dn + a); end(dn, q - s, 0, -PI, true); end(up, q - s, PI, 0, true); p.lineTo(x + w - s, up - a);
     }
     if (ch === 'A') {
       const k = s * .92;
@@ -426,8 +431,9 @@ function makeHero(canvas, opt) {
   function arch(x0, x1, y0, top) { const h = new T.Path(), r = (x1 - x0) / 2; h.moveTo(x0, y0); h.lineTo(x1, y0); h.lineTo(x1, top); h.absarc((x0 + x1) / 2, top, r, 0, Math.PI, false); h.lineTo(x0, y0); return h; }
 
   function layout(w, h, topPx) {
-    const m = w < 600 ? 16 : 28, wide = w / h > 1.12 && w >= 600, g = .42, foot = wide ? 26 : 20;
-    const yT = h / 2 - topPx, yB = -h / 2 + foot, out = [];
+    // one row when the window is wide, or too short for two; otherwise two
+    const m = w < 600 ? 16 : 28, yT = h / 2 - topPx, wide = w / h > 1.12 || yT + h / 2 - 20 < (w - 2 * m) * .68, g = .42, foot = wide ? 26 : 20;
+    const yB = -h / 2 + foot, out = [];
     const row = (word, ws, x0, x1, b, t, gate) => {
       const u = (x1 - x0) / (ws.reduce((a, c) => a + c, 0) + g * (ws.length - 1)); let x = x0;
       [...word].forEach((ch, i) => { out.push({ ch, x, w: ws[i] * u, b, t, s: u, gate: i === gate }); x += (ws[i] + g) * u; });
@@ -437,7 +443,7 @@ function makeHero(canvas, opt) {
     if (wide) { u = row('CHAITANYA', [3.4, 3.5, 3.7, 1, 3, 4.7, 3.6, 3.6, 3.7], -w / 2 + m, w / 2 - m, yB, yT, 5); lean = out[3]; }
     else {
       const sum = 3 + 3.6 + 3.5 + 3.5 + 4.9 + 4 * g, a = (sum - 1 - 3 * g) / 3, gap = 14, hh = yT - yB;
-      const cut = yT - Math.max(hh * .34, (w - 2 * m) / sum * a * .5 + 46);
+      const v = (w - 2 * m) / sum * a, cut = yT - Math.max(hh * .34, v * .5 + 46, Math.min(hh * .42, v * 1.15));
       row('CHAI', [a * .96, a, a * 1.04, 1], -w / 2 + m, w / 2 - m, cut, yT, -1);
       u = row('TANYA', [3, 3.6, 3.5, 3.5, 4.9], -w / 2 + m, w / 2 - m, yB, cut - gap, 4); lean = out[8];
     }
@@ -454,7 +460,8 @@ function makeHero(canvas, opt) {
     const shapes = out.map(o => {
       const hh = o.t - o.b, rad = o.w / 2;
       // the gate's crossbar sits low, so its window is tall enough to stand in
-      const bar = (o.b + hh * (o.gate ? .43 : .4)) * k;
+      const sit = o.gate ? (wide ? .43 : Math.max(.35, Math.min(.43, .43 - (12 - hh / o.s) * .035))) : .4;
+      const bar = (o.b + Math.min(hh * sit, hh * .97 - rad - o.s * .92)) * k;
       const s = glyph(o.ch, o.x * k, o.w * k, o.b * k, o.t * k, o.s * k, bar);
       if (o.gate) niche = { x0: (o.x + o.s) * k, x1: (o.x + o.w - o.s) * k, y0: bar + o.s * k * .92, top: (o.t - rad) * k, r: (rad - o.s) * k };
       return s;
@@ -484,7 +491,7 @@ function makeHero(canvas, opt) {
     const L = Zc * .36, nw = niche.x1 - niche.x0, ncx = (niche.x0 + niche.x1) / 2, ncy = (niche.y0 + niche.top + niche.r) / 2;
     const f = (Zc + L) / Zc, visW = W * L / Zc, visH = H * L / Zc;
     const pw = Math.max(nw * .9 * f / (328 / 1412), visW * 1.03, visH * (wide ? 1.32 : 1.6) * 1412 / 1882), ph = pw * 1882 / 1412;
-    const px = pw / 1412, half = (niche.top + niche.r - niche.y0) / 2 * f / px, A = { x: 704, y: Math.min(1215, 1850 - half) };
+    const px = pw / 1412, half = (niche.top + niche.r - niche.y0) / 2 * f / px, A = { x: 704, y: Math.min(1215, 1850 - half, 975 + half) };   // the last one keeps his head clear of the arch when the opening is short
     const pg = new T.PlaneGeometry(pw * 1.8, ph * 1.8), uv = pg.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) - .5) * 1.8 + .5, (uv.getY(i) - .5) * 1.8 + .5);
     photo = new T.Mesh(pg, new T.MeshBasicMaterial({ map: tex.gate }));
